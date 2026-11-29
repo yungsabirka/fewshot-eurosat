@@ -87,3 +87,14 @@ def test_real_dataset_split():
     subset = EuroSATSubset(dataset, support, eval_transform(224))
     image, label = subset[0]
     assert image.shape == (3, 224, 224) and label == 0
+
+
+def test_validation_split_stays_inside_pool():
+    from fewshot_eurosat.data import make_validation_split
+
+    pool, test = make_test_split(FAKE_TARGETS)
+    support_pool, val = make_validation_split(FAKE_TARGETS, pool, val_size=100)
+    assert len(val) == 100 and len(support_pool) == len(pool) - 100
+    assert len(np.intersect1d(val, test)) == 0
+    assert len(np.intersect1d(val, support_pool)) == 0
+    assert (np.bincount(FAKE_TARGETS[val], minlength=NUM_CLASSES) == 10).all()

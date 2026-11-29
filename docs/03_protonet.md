@@ -38,7 +38,7 @@ softmax feeds a cross-entropy loss used to **train the encoder episodically**: t
 fake few-shot tasks built from *other* classes. We cannot do that honestly here: EuroSAT has only
 10 classes and all of them are our test classes. So we keep the ImageNet encoder frozen. This
 training-free version is known as **SimpleShot** (Wang et al., 2019), and it is a well-known strong
-baseline. Be ready to say this distinction in the interview.
+baseline. This distinction matters when comparing with published ProtoNet results.
 
 ## L2 normalisation: a small trick that matters
 
@@ -68,9 +68,9 @@ How to read it:
 Possible improvement, not done yet: subtract the mean embedding of the (unlabelled) pool before
 normalising ("CL2N" in the SimpleShot paper).
 
-## Interview soundbite
+## Summary
 
-> "My prototypical classifier has no trainable parameters: a class prototype is the mean of its K
+> My prototypical classifier has no trainable parameters: a class prototype is the mean of its K
 > L2-normalised ResNet18 embeddings, and a test image takes the label of the closest prototype. With
 > one labelled image per class it reaches 56 % on 10 classes, and 81 % with ten. L2 normalisation
-> alone was worth more than 5 points at one shot."
+> alone was worth more than 5 points at one shot.

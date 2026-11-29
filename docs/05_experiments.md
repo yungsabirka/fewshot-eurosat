@@ -73,9 +73,9 @@ Practical idea, not done here: Sentinel-2 has 13 bands. Near-infrared separates 
 vegetation types very well, so using the multispectral version would likely fix most Highway/River and
 crop confusions.
 
-## Interview soundbite
+## Summary
 
-> "I ran each method on 10 to 20 random support sets per K with shared seeds, so I could compare them
+> I ran each method on 10 to 20 random support sets per K with shared seeds, so I could compare them
 > pairwise. At one shot all methods tie at about 56 %; from five shots, fine-tuning wins on every single
 > support set, reaching 85 % at ten shots versus 81 % for the training-free ProtoNet. The confusion
-> matrix shows the remaining errors are physically sensible: highways vs rivers, and crop types."
+> matrix shows the remaining errors are physically sensible: highways vs rivers, and crop types.

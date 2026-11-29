@@ -62,8 +62,8 @@ between far-apart clusters in t-SNE are not meaningful; only "who is next to who
 So we expect a nearest-prototype classifier to work well even at K = 1 for the clean classes, and to
 struggle on Highway/River and the vegetation/crop classes. T5's confusion matrix will check this.
 
-## Interview soundbite
+## Summary
 
-> "I froze an ImageNet ResNet18, removed its classifier head and cached a 512-d embedding for every
+> I froze an ImageNet ResNet18, removed its classifier head and cached a 512-d embedding for every
 > image. A t-SNE of those embeddings already shows clear land-use clusters, which is why a
-> training-free prototype classifier is a strong few-shot baseline."
+> training-free prototype classifier is a strong few-shot baseline.

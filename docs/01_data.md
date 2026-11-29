@@ -57,8 +57,8 @@ by hand is expensive, so a method that works from a handful of examples is valua
 `EuroSATSubset` exists because PyTorch's built-in `Subset` cannot give a different transform to the
 support set (augmented) and the test set (plain).
 
-## Interview soundbite
+## Summary
 
-> "I fixed one stratified test set of 5,400 images and, for each K, drew many random support sets
+> I fixed one stratified test set of 5,400 images and, for each K, drew many random support sets
 > from the remaining pool. That separates the effect of the method from the luck of which K images
-> were labelled, and the standard deviation tells me how stable each method is."
+> were labelled, and the standard deviation tells me how stable each method is.

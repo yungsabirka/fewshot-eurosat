@@ -1,0 +1,212 @@
+method,k_shot,seed,accuracy
+ProtoNet,1,0,58.926
+Linear probe,1,0,56.796
+ProtoNet,1,1,55.13
+Linear probe,1,1,54.296
+ProtoNet,1,2,66.481
+Linear probe,1,2,65.296
+ProtoNet,1,3,62.204
+Linear probe,1,3,62.722
+ProtoNet,1,4,51.074
+Linear probe,1,4,52.0
+ProtoNet,1,5,60.148
+Linear probe,1,5,60.352
+ProtoNet,1,6,56.333
+Linear probe,1,6,55.981
+ProtoNet,1,7,43.963
+Linear probe,1,7,45.907
+ProtoNet,1,8,54.889
+Linear probe,1,8,55.593
+ProtoNet,1,9,57.111
+Linear probe,1,9,55.593
+ProtoNet,1,10,60.056
+Linear probe,1,10,60.093
+ProtoNet,1,11,53.759
+Linear probe,1,11,55.241
+ProtoNet,1,12,45.407
+Linear probe,1,12,44.778
+ProtoNet,1,13,60.037
+Linear probe,1,13,64.111
+ProtoNet,1,14,64.981
+Linear probe,1,14,65.648
+ProtoNet,1,15,59.926
+Linear probe,1,15,61.037
+ProtoNet,1,16,56.944
+Linear probe,1,16,59.889
+ProtoNet,1,17,57.389
+Linear probe,1,17,57.5
+ProtoNet,1,18,54.074
+Linear probe,1,18,55.056
+ProtoNet,1,19,49.667
+Linear probe,1,19,51.278
+ProtoNet,5,0,79.444
+Linear probe,5,0,81.185
+ProtoNet,5,1,79.407
+Linear probe,5,1,80.389
+ProtoNet,5,2,78.111
+Linear probe,5,2,80.796
+ProtoNet,5,3,76.519
+Linear probe,5,3,78.259
+ProtoNet,5,4,78.796
+Linear probe,5,4,80.148
+ProtoNet,5,5,77.352
+Linear probe,5,5,77.963
+ProtoNet,5,6,75.5
+Linear probe,5,6,77.148
+ProtoNet,5,7,76.741
+Linear probe,5,7,78.685
+ProtoNet,5,8,77.278
+Linear probe,5,8,78.889
+ProtoNet,5,9,78.241
+Linear probe,5,9,78.963
+ProtoNet,5,10,79.889
+Linear probe,5,10,80.833
+ProtoNet,5,11,74.519
+Linear probe,5,11,75.556
+ProtoNet,5,12,77.87
+Linear probe,5,12,79.352
+ProtoNet,5,13,79.296
+Linear probe,5,13,80.815
+ProtoNet,5,14,75.352
+Linear probe,5,14,78.185
+ProtoNet,5,15,75.407
+Linear probe,5,15,77.426
+ProtoNet,5,16,77.481
+Linear probe,5,16,78.407
+ProtoNet,5,17,76.074
+Linear probe,5,17,78.759
+ProtoNet,5,18,75.093
+Linear probe,5,18,76.185
+ProtoNet,5,19,76.889
+Linear probe,5,19,79.519
+ProtoNet,10,0,82.556
+Linear probe,10,0,85.407
+ProtoNet,10,1,81.056
+Linear probe,10,1,83.944
+ProtoNet,10,2,79.759
+Linear probe,10,2,82.093
+ProtoNet,10,3,82.611
+Linear probe,10,3,84.519
+ProtoNet,10,4,81.556
+Linear probe,10,4,84.111
+ProtoNet,10,5,82.352
+Linear probe,10,5,84.278
+ProtoNet,10,6,82.167
+Linear probe,10,6,83.907
+ProtoNet,10,7,81.87
+Linear probe,10,7,83.352
+ProtoNet,10,8,79.667
+Linear probe,10,8,81.87
+ProtoNet,10,9,81.204
+Linear probe,10,9,84.056
+ProtoNet,10,10,83.185
+Linear probe,10,10,85.148
+ProtoNet,10,11,79.111
+Linear probe,10,11,81.593
+ProtoNet,10,12,78.537
+Linear probe,10,12,82.13
+ProtoNet,10,13,81.593
+Linear probe,10,13,84.593
+ProtoNet,10,14,81.167
+Linear probe,10,14,82.815
+ProtoNet,10,15,81.574
+Linear probe,10,15,84.019
+ProtoNet,10,16,79.796
+Linear probe,10,16,83.056
+ProtoNet,10,17,81.167
+Linear probe,10,17,82.593
+ProtoNet,10,18,80.685
+Linear probe,10,18,81.556
+ProtoNet,10,19,81.148
+Linear probe,10,19,83.63
+Fine-tuning,1,0,60.5
+Fine-tuning,1,1,51.833
+Fine-tuning,1,2,59.926
+Fine-tuning,1,3,58.593
+Fine-tuning,1,4,54.852
+Fine-tuning,1,5,54.037
+Fine-tuning,1,6,58.685
+Fine-tuning,1,7,44.648
+Fine-tuning,1,8,54.519
+Fine-tuning,1,9,57.944
+Fine-tuning,5,0,80.37
+Fine-tuning,5,1,82.185
+Fine-tuning,5,2,81.537
+Fine-tuning,5,3,77.315
+Fine-tuning,5,4,82.296
+Fine-tuning,5,5,79.648
+Fine-tuning,5,6,78.611
+Fine-tuning,5,7,82.148
+Fine-tuning,5,8,81.296
+Fine-tuning,5,9,80.519
+Fine-tuning,10,0,86.981
+Fine-tuning,10,1,85.259
+Fine-tuning,10,2,83.648
+Fine-tuning,10,3,83.407
+Fine-tuning,10,4,85.944
+Fine-tuning,10,5,86.278
+Fine-tuning,10,6,86.481
+Fine-tuning,10,7,84.037
+Fine-tuning,10,8,82.926
+Fine-tuning,10,9,84.148
+CLIP zero-shot,0,0,43.481
+CLIP ProtoNet,1,0,44.148
+CLIP ProtoNet,1,1,51.204
+CLIP ProtoNet,1,2,56.426
+CLIP ProtoNet,1,3,53.204
+CLIP ProtoNet,1,4,47.5
+CLIP ProtoNet,1,5,55.037
+CLIP ProtoNet,1,6,59.185
+CLIP ProtoNet,1,7,42.278
+CLIP ProtoNet,1,8,48.537
+CLIP ProtoNet,1,9,61.148
+CLIP ProtoNet,1,10,49.204
+CLIP ProtoNet,1,11,49.5
+CLIP ProtoNet,1,12,37.722
+CLIP ProtoNet,1,13,48.981
+CLIP ProtoNet,1,14,54.296
+CLIP ProtoNet,1,15,43.296
+CLIP ProtoNet,1,16,49.87
+CLIP ProtoNet,1,17,54.185
+CLIP ProtoNet,1,18,41.981
+CLIP ProtoNet,1,19,43.63
+CLIP ProtoNet,5,0,64.241
+CLIP ProtoNet,5,1,72.926
+CLIP ProtoNet,5,2,67.907
+CLIP ProtoNet,5,3,68.611
+CLIP ProtoNet,5,4,66.611
+CLIP ProtoNet,5,5,71.519
+CLIP ProtoNet,5,6,69.574
+CLIP ProtoNet,5,7,70.944
+CLIP ProtoNet,5,8,72.074
+CLIP ProtoNet,5,9,71.481
+CLIP ProtoNet,5,10,69.963
+CLIP ProtoNet,5,11,67.407
+CLIP ProtoNet,5,12,70.204
+CLIP ProtoNet,5,13,72.407
+CLIP ProtoNet,5,14,69.889
+CLIP ProtoNet,5,15,71.481
+CLIP ProtoNet,5,16,69.926
+CLIP ProtoNet,5,17,65.648
+CLIP ProtoNet,5,18,68.537
+CLIP ProtoNet,5,19,70.259
+CLIP ProtoNet,10,0,70.019
+CLIP ProtoNet,10,1,73.759
+CLIP ProtoNet,10,2,75.0
+CLIP ProtoNet,10,3,75.907
+CLIP ProtoNet,10,4,72.5
+CLIP ProtoNet,10,5,74.907
+CLIP ProtoNet,10,6,75.259
+CLIP ProtoNet,10,7,73.019
+CLIP ProtoNet,10,8,70.815
+CLIP ProtoNet,10,9,73.889
+CLIP ProtoNet,10,10,75.019
+CLIP ProtoNet,10,11,75.889
+CLIP ProtoNet,10,12,73.333
+CLIP ProtoNet,10,13,74.574
+CLIP ProtoNet,10,14,75.352
+CLIP ProtoNet,10,15,73.741
+CLIP ProtoNet,10,16,69.926
+CLIP ProtoNet,10,17,75.296
+CLIP ProtoNet,10,18,75.796
+CLIP ProtoNet,10,19,73.296

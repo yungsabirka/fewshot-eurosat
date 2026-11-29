@@ -1,0 +1,301 @@
+method,true,predicted,count
+ProtoNet,AnnualCrop,AnnualCrop,9325
+ProtoNet,AnnualCrop,Forest,83
+ProtoNet,AnnualCrop,HerbaceousVegetation,55
+ProtoNet,AnnualCrop,Highway,460
+ProtoNet,AnnualCrop,Industrial,24
+ProtoNet,AnnualCrop,Pasture,515
+ProtoNet,AnnualCrop,PermanentCrop,682
+ProtoNet,AnnualCrop,Residential,48
+ProtoNet,AnnualCrop,River,750
+ProtoNet,AnnualCrop,SeaLake,58
+ProtoNet,Forest,AnnualCrop,1
+ProtoNet,Forest,Forest,11514
+ProtoNet,Forest,HerbaceousVegetation,104
+ProtoNet,Forest,Highway,1
+ProtoNet,Forest,Industrial,0
+ProtoNet,Forest,Pasture,263
+ProtoNet,Forest,PermanentCrop,0
+ProtoNet,Forest,Residential,4
+ProtoNet,Forest,River,49
+ProtoNet,Forest,SeaLake,64
+ProtoNet,HerbaceousVegetation,AnnualCrop,2
+ProtoNet,HerbaceousVegetation,Forest,1028
+ProtoNet,HerbaceousVegetation,HerbaceousVegetation,9350
+ProtoNet,HerbaceousVegetation,Highway,114
+ProtoNet,HerbaceousVegetation,Industrial,2
+ProtoNet,HerbaceousVegetation,Pasture,169
+ProtoNet,HerbaceousVegetation,PermanentCrop,455
+ProtoNet,HerbaceousVegetation,Residential,710
+ProtoNet,HerbaceousVegetation,River,141
+ProtoNet,HerbaceousVegetation,SeaLake,29
+ProtoNet,Highway,AnnualCrop,530
+ProtoNet,Highway,Forest,146
+ProtoNet,Highway,HerbaceousVegetation,130
+ProtoNet,Highway,Highway,5584
+ProtoNet,Highway,Industrial,558
+ProtoNet,Highway,Pasture,563
+ProtoNet,Highway,PermanentCrop,697
+ProtoNet,Highway,Residential,156
+ProtoNet,Highway,River,1636
+ProtoNet,Highway,SeaLake,0
+ProtoNet,Industrial,AnnualCrop,22
+ProtoNet,Industrial,Forest,0
+ProtoNet,Industrial,HerbaceousVegetation,1
+ProtoNet,Industrial,Highway,170
+ProtoNet,Industrial,Industrial,9208
+ProtoNet,Industrial,Pasture,8
+ProtoNet,Industrial,PermanentCrop,122
+ProtoNet,Industrial,Residential,402
+ProtoNet,Industrial,River,67
+ProtoNet,Industrial,SeaLake,0
+ProtoNet,Pasture,AnnualCrop,163
+ProtoNet,Pasture,Forest,303
+ProtoNet,Pasture,HerbaceousVegetation,66
+ProtoNet,Pasture,Highway,253
+ProtoNet,Pasture,Industrial,20
+ProtoNet,Pasture,Pasture,6406
+ProtoNet,Pasture,PermanentCrop,306
+ProtoNet,Pasture,Residential,54
+ProtoNet,Pasture,River,420
+ProtoNet,Pasture,SeaLake,9
+ProtoNet,PermanentCrop,AnnualCrop,520
+ProtoNet,PermanentCrop,Forest,0
+ProtoNet,PermanentCrop,HerbaceousVegetation,929
+ProtoNet,PermanentCrop,Highway,494
+ProtoNet,PermanentCrop,Industrial,358
+ProtoNet,PermanentCrop,Pasture,268
+ProtoNet,PermanentCrop,PermanentCrop,6572
+ProtoNet,PermanentCrop,Residential,714
+ProtoNet,PermanentCrop,River,145
+ProtoNet,PermanentCrop,SeaLake,0
+ProtoNet,Residential,AnnualCrop,11
+ProtoNet,Residential,Forest,56
+ProtoNet,Residential,HerbaceousVegetation,1348
+ProtoNet,Residential,Highway,315
+ProtoNet,Residential,Industrial,954
+ProtoNet,Residential,Pasture,67
+ProtoNet,Residential,PermanentCrop,446
+ProtoNet,Residential,Residential,8686
+ProtoNet,Residential,River,117
+ProtoNet,Residential,SeaLake,0
+ProtoNet,River,AnnualCrop,189
+ProtoNet,River,Forest,70
+ProtoNet,River,HerbaceousVegetation,160
+ProtoNet,River,Highway,1944
+ProtoNet,River,Industrial,161
+ProtoNet,River,Pasture,1104
+ProtoNet,River,PermanentCrop,115
+ProtoNet,River,Residential,54
+ProtoNet,River,River,6141
+ProtoNet,River,SeaLake,62
+ProtoNet,SeaLake,AnnualCrop,58
+ProtoNet,SeaLake,Forest,435
+ProtoNet,SeaLake,HerbaceousVegetation,49
+ProtoNet,SeaLake,Highway,27
+ProtoNet,SeaLake,Industrial,1
+ProtoNet,SeaLake,Pasture,291
+ProtoNet,SeaLake,PermanentCrop,1
+ProtoNet,SeaLake,Residential,0
+ProtoNet,SeaLake,River,480
+ProtoNet,SeaLake,SeaLake,10658
+Linear probe,AnnualCrop,AnnualCrop,9747
+Linear probe,AnnualCrop,Forest,101
+Linear probe,AnnualCrop,HerbaceousVegetation,72
+Linear probe,AnnualCrop,Highway,359
+Linear probe,AnnualCrop,Industrial,34
+Linear probe,AnnualCrop,Pasture,385
+Linear probe,AnnualCrop,PermanentCrop,623
+Linear probe,AnnualCrop,Residential,38
+Linear probe,AnnualCrop,River,532
+Linear probe,AnnualCrop,SeaLake,109
+Linear probe,Forest,AnnualCrop,2
+Linear probe,Forest,Forest,11502
+Linear probe,Forest,HerbaceousVegetation,121
+Linear probe,Forest,Highway,3
+Linear probe,Forest,Industrial,0
+Linear probe,Forest,Pasture,227
+Linear probe,Forest,PermanentCrop,0
+Linear probe,Forest,Residential,3
+Linear probe,Forest,River,31
+Linear probe,Forest,SeaLake,111
+Linear probe,HerbaceousVegetation,AnnualCrop,6
+Linear probe,HerbaceousVegetation,Forest,1017
+Linear probe,HerbaceousVegetation,HerbaceousVegetation,9538
+Linear probe,HerbaceousVegetation,Highway,99
+Linear probe,HerbaceousVegetation,Industrial,8
+Linear probe,HerbaceousVegetation,Pasture,153
+Linear probe,HerbaceousVegetation,PermanentCrop,477
+Linear probe,HerbaceousVegetation,Residential,534
+Linear probe,HerbaceousVegetation,River,106
+Linear probe,HerbaceousVegetation,SeaLake,62
+Linear probe,Highway,AnnualCrop,659
+Linear probe,Highway,Forest,172
+Linear probe,Highway,HerbaceousVegetation,155
+Linear probe,Highway,Highway,5593
+Linear probe,Highway,Industrial,626
+Linear probe,Highway,Pasture,534
+Linear probe,Highway,PermanentCrop,653
+Linear probe,Highway,Residential,139
+Linear probe,Highway,River,1466
+Linear probe,Highway,SeaLake,3
+Linear probe,Industrial,AnnualCrop,27
+Linear probe,Industrial,Forest,0
+Linear probe,Industrial,HerbaceousVegetation,1
+Linear probe,Industrial,Highway,105
+Linear probe,Industrial,Industrial,9312
+Linear probe,Industrial,Pasture,6
+Linear probe,Industrial,PermanentCrop,109
+Linear probe,Industrial,Residential,401
+Linear probe,Industrial,River,39
+Linear probe,Industrial,SeaLake,0
+Linear probe,Pasture,AnnualCrop,185
+Linear probe,Pasture,Forest,326
+Linear probe,Pasture,HerbaceousVegetation,75
+Linear probe,Pasture,Highway,188
+Linear probe,Pasture,Industrial,26
+Linear probe,Pasture,Pasture,6577
+Linear probe,Pasture,PermanentCrop,266
+Linear probe,Pasture,Residential,37
+Linear probe,Pasture,River,304
+Linear probe,Pasture,SeaLake,16
+Linear probe,PermanentCrop,AnnualCrop,607
+Linear probe,PermanentCrop,Forest,0
+Linear probe,PermanentCrop,HerbaceousVegetation,1020
+Linear probe,PermanentCrop,Highway,324
+Linear probe,PermanentCrop,Industrial,362
+Linear probe,PermanentCrop,Pasture,280
+Linear probe,PermanentCrop,PermanentCrop,6779
+Linear probe,PermanentCrop,Residential,533
+Linear probe,PermanentCrop,River,95
+Linear probe,PermanentCrop,SeaLake,0
+Linear probe,Residential,AnnualCrop,14
+Linear probe,Residential,Forest,62
+Linear probe,Residential,HerbaceousVegetation,1094
+Linear probe,Residential,Highway,191
+Linear probe,Residential,Industrial,954
+Linear probe,Residential,Pasture,60
+Linear probe,Residential,PermanentCrop,311
+Linear probe,Residential,Residential,9240
+Linear probe,Residential,River,74
+Linear probe,Residential,SeaLake,0
+Linear probe,River,AnnualCrop,263
+Linear probe,River,Forest,95
+Linear probe,River,HerbaceousVegetation,183
+Linear probe,River,Highway,1912
+Linear probe,River,Industrial,207
+Linear probe,River,Pasture,980
+Linear probe,River,PermanentCrop,129
+Linear probe,River,Residential,47
+Linear probe,River,River,6031
+Linear probe,River,SeaLake,153
+Linear probe,SeaLake,AnnualCrop,65
+Linear probe,SeaLake,Forest,425
+Linear probe,SeaLake,HerbaceousVegetation,53
+Linear probe,SeaLake,Highway,24
+Linear probe,SeaLake,Industrial,7
+Linear probe,SeaLake,Pasture,198
+Linear probe,SeaLake,PermanentCrop,1
+Linear probe,SeaLake,Residential,0
+Linear probe,SeaLake,River,363
+Linear probe,SeaLake,SeaLake,10864
+Fine-tuning,AnnualCrop,AnnualCrop,4868
+Fine-tuning,AnnualCrop,Forest,63
+Fine-tuning,AnnualCrop,HerbaceousVegetation,28
+Fine-tuning,AnnualCrop,Highway,148
+Fine-tuning,AnnualCrop,Industrial,0
+Fine-tuning,AnnualCrop,Pasture,203
+Fine-tuning,AnnualCrop,PermanentCrop,358
+Fine-tuning,AnnualCrop,Residential,0
+Fine-tuning,AnnualCrop,River,249
+Fine-tuning,AnnualCrop,SeaLake,83
+Fine-tuning,Forest,AnnualCrop,0
+Fine-tuning,Forest,Forest,5343
+Fine-tuning,Forest,HerbaceousVegetation,296
+Fine-tuning,Forest,Highway,10
+Fine-tuning,Forest,Industrial,0
+Fine-tuning,Forest,Pasture,169
+Fine-tuning,Forest,PermanentCrop,0
+Fine-tuning,Forest,Residential,3
+Fine-tuning,Forest,River,62
+Fine-tuning,Forest,SeaLake,117
+Fine-tuning,HerbaceousVegetation,AnnualCrop,4
+Fine-tuning,HerbaceousVegetation,Forest,329
+Fine-tuning,HerbaceousVegetation,HerbaceousVegetation,4802
+Fine-tuning,HerbaceousVegetation,Highway,140
+Fine-tuning,HerbaceousVegetation,Industrial,3
+Fine-tuning,HerbaceousVegetation,Pasture,104
+Fine-tuning,HerbaceousVegetation,PermanentCrop,328
+Fine-tuning,HerbaceousVegetation,Residential,171
+Fine-tuning,HerbaceousVegetation,River,115
+Fine-tuning,HerbaceousVegetation,SeaLake,4
+Fine-tuning,Highway,AnnualCrop,307
+Fine-tuning,Highway,Forest,73
+Fine-tuning,Highway,HerbaceousVegetation,62
+Fine-tuning,Highway,Highway,3064
+Fine-tuning,Highway,Industrial,142
+Fine-tuning,Highway,Pasture,135
+Fine-tuning,Highway,PermanentCrop,287
+Fine-tuning,Highway,Residential,57
+Fine-tuning,Highway,River,872
+Fine-tuning,Highway,SeaLake,1
+Fine-tuning,Industrial,AnnualCrop,14
+Fine-tuning,Industrial,Forest,0
+Fine-tuning,Industrial,HerbaceousVegetation,0
+Fine-tuning,Industrial,Highway,107
+Fine-tuning,Industrial,Industrial,4593
+Fine-tuning,Industrial,Pasture,2
+Fine-tuning,Industrial,PermanentCrop,65
+Fine-tuning,Industrial,Residential,194
+Fine-tuning,Industrial,River,25
+Fine-tuning,Industrial,SeaLake,0
+Fine-tuning,Pasture,AnnualCrop,50
+Fine-tuning,Pasture,Forest,103
+Fine-tuning,Pasture,HerbaceousVegetation,67
+Fine-tuning,Pasture,Highway,131
+Fine-tuning,Pasture,Industrial,1
+Fine-tuning,Pasture,Pasture,3393
+Fine-tuning,Pasture,PermanentCrop,93
+Fine-tuning,Pasture,Residential,3
+Fine-tuning,Pasture,River,149
+Fine-tuning,Pasture,SeaLake,10
+Fine-tuning,PermanentCrop,AnnualCrop,193
+Fine-tuning,PermanentCrop,Forest,2
+Fine-tuning,PermanentCrop,HerbaceousVegetation,419
+Fine-tuning,PermanentCrop,Highway,399
+Fine-tuning,PermanentCrop,Industrial,197
+Fine-tuning,PermanentCrop,Pasture,104
+Fine-tuning,PermanentCrop,PermanentCrop,3516
+Fine-tuning,PermanentCrop,Residential,130
+Fine-tuning,PermanentCrop,River,40
+Fine-tuning,PermanentCrop,SeaLake,0
+Fine-tuning,Residential,AnnualCrop,0
+Fine-tuning,Residential,Forest,17
+Fine-tuning,Residential,HerbaceousVegetation,118
+Fine-tuning,Residential,Highway,114
+Fine-tuning,Residential,Industrial,478
+Fine-tuning,Residential,Pasture,7
+Fine-tuning,Residential,PermanentCrop,100
+Fine-tuning,Residential,Residential,5131
+Fine-tuning,Residential,River,35
+Fine-tuning,Residential,SeaLake,0
+Fine-tuning,River,AnnualCrop,160
+Fine-tuning,River,Forest,44
+Fine-tuning,River,HerbaceousVegetation,66
+Fine-tuning,River,Highway,866
+Fine-tuning,River,Industrial,66
+Fine-tuning,River,Pasture,375
+Fine-tuning,River,PermanentCrop,59
+Fine-tuning,River,Residential,15
+Fine-tuning,River,River,3261
+Fine-tuning,River,SeaLake,88
+Fine-tuning,SeaLake,AnnualCrop,33
+Fine-tuning,SeaLake,Forest,192
+Fine-tuning,SeaLake,HerbaceousVegetation,23
+Fine-tuning,SeaLake,Highway,7
+Fine-tuning,SeaLake,Industrial,0
+Fine-tuning,SeaLake,Pasture,72
+Fine-tuning,SeaLake,PermanentCrop,0
+Fine-tuning,SeaLake,Residential,0
+Fine-tuning,SeaLake,River,124
+Fine-tuning,SeaLake,SeaLake,5549

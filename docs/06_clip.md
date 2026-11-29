@@ -68,10 +68,10 @@ Why this matters for an insurer: a large archive of satellite or aerial images c
 plain language ("flooded fields", "buildings next to a river") without labelling anything first, for
 example to find properties exposed to a risk.
 
-## Interview soundbite
+## Summary
 
-> "I also tried CLIP. Zero-shot, with only text prompts, it reached 43.5 %, strong on buildings and
+> I also tried CLIP. Zero-shot, with only text prompts, it reached 43.5 %, strong on buildings and
 > water and near zero on crop types whose names are jargon. As a ProtoNet backbone it was 7 points
 > worse than the ImageNet ResNet18, which shows that a general foundation model is not automatically
 > best for a specific domain. Where CLIP shines is text-to-image search: queries like 'motorway
-> interchange' return exactly that, with no labels at all."
+> interchange' return exactly that, with no labels at all.

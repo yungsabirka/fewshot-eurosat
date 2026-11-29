@@ -1,0 +1,13 @@
+metric,l2_normalize,k_shot,mean_acc,std_acc
+euclidean,False,1,50.83,5.5
+euclidean,False,5,75.27,1.71
+euclidean,False,10,79.64,1.12
+euclidean,True,1,56.42,5.64
+euclidean,True,5,77.26,1.58
+euclidean,True,10,81.14,1.2
+cosine,False,1,56.42,5.64
+cosine,False,5,77.36,1.48
+cosine,False,10,81.22,1.06
+cosine,True,1,56.42,5.64
+cosine,True,5,77.28,1.51
+cosine,True,10,81.14,1.24

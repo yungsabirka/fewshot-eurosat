@@ -33,7 +33,7 @@ class FinetuneConfig:
     steps: int = 100  # optimisation steps, the same for every K
     batch_size: int = 32
     lr_head: float = 1e-3
-    lr_backbone: float = 1e-4
+    lr_backbone: float = 1e-5  # chosen on the validation split, see scripts/tune_finetune.py
     weight_decay: float = 1e-4
     image_size: int = DEFAULT_IMAGE_SIZE
     freeze_bn: bool = True
@@ -80,7 +80,7 @@ def finetune_resnet18(
         drop_last=True,
     )
 
-    # Two parameter groups: the new head learns 10x faster than the pretrained body.
+    # Two parameter groups: the new head learns 100x faster than the pretrained body.
     head_params = list(model.fc.parameters())
     head_ids = {id(p) for p in head_params}
     backbone_params = [p for p in model.parameters() if id(p) not in head_ids]

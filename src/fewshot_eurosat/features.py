@@ -53,11 +53,13 @@ def extract_features(
         batch_size=batch_size,
         shuffle=False,  # keep dataset order so row i == image i
         num_workers=num_workers,
-        pin_memory=device.type == "cuda",
+        # pin_memory is off: on Windows it intermittently fails with
+        # "CUDA error: resource already mapped", and the speed gain here is small.
+        pin_memory=False,
     )
     all_features, all_labels = [], []
     for images, labels in tqdm(loader, desc="Embedding", unit="batch"):
-        features = model(images.to(device, non_blocking=True))
+        features = model(images.to(device))
         all_features.append(features.float().cpu())
         all_labels.append(torch.as_tensor(labels))
     return torch.cat(all_features), torch.cat(all_labels).long()

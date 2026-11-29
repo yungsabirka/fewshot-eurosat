@@ -139,16 +139,41 @@ class EuroSATSubset(Dataset):
     ones for the support set (augmented) and the test set (plain).
     """
 
-    def __init__(self, base: EuroSAT, indices: Sequence[int], transform=None) -> None:
+    def __init__(
+        self, base: EuroSAT, indices: Sequence[int], transform=None, in_memory: bool = False
+    ) -> None:
         self.base = base
         self.indices = np.asarray(indices)
         self.transform = transform
+        # A support set has at most a few hundred images: reading them from disk
+        # once, instead of at every training step, makes fine-tuning much faster.
+        self._cache = [base[int(i)] for i in self.indices] if in_memory else None
 
     def __len__(self) -> int:
         return len(self.indices)
 
     def __getitem__(self, i: int) -> tuple[torch.Tensor, int]:
-        image, label = self.base[int(self.indices[i])]
+        if self._cache is not None:
+            image, label = self._cache[i]
+        else:
+            image, label = self.base[int(self.indices[i])]
         if self.transform is not None:
             image = self.transform(image)
         return image, label
+
+
+def make_validation_split(
+    targets: Sequence[int], pool_idx: Sequence[int], val_size: int = 2000, seed: int = 1
+) -> tuple[np.ndarray, np.ndarray]:
+    """Split the pool into (support_pool, validation) for choosing hyperparameters.
+
+    Hyperparameters (learning rate, regularisation, ...) must never be chosen by
+    looking at test accuracy, otherwise the test score is optimistically biased.
+    We tune on validation images taken from the pool, and sample support sets
+    from the rest of the pool.
+    """
+    pool_idx = np.asarray(pool_idx)
+    support_pool, val_idx = train_test_split(
+        pool_idx, test_size=val_size, stratify=np.asarray(targets)[pool_idx], random_state=seed
+    )
+    return np.sort(support_pool), np.sort(val_idx)

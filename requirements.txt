@@ -1,0 +1,11 @@
+# Install PyTorch for your CUDA version first, see https://pytorch.org/get-started/locally/
+# (developed with torch 2.11 + CUDA 12.8 on an RTX 2060)
+torch>=2.4
+torchvision>=0.19
+transformers>=4.40     # CLIP add-on only
+scikit-learn>=1.4
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+tqdm>=4.66
+pytest>=8.0

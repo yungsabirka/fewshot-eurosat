@@ -89,7 +89,7 @@ def plot_accuracy_vs_k(results: pd.DataFrame) -> None:
         "Few-shot EuroSAT, 10 classes: mean ± std over random support sets",
         color=TEXT, loc="left", fontsize=11,
     )
-    ax.legend(frameon=False, loc="lower right", fontsize=9)
+    ax.legend(frameon=False, loc="upper left", fontsize=9)
     style_axes(ax)
     fig.tight_layout()
     fig.savefig(FIGURES_DIR / "accuracy_vs_k.png", dpi=150)
@@ -141,7 +141,10 @@ def write_summary(results: pd.DataFrame) -> None:
         for k in k_values:
             if (method, k) in summary.index:
                 row = summary.loc[(method, k)]
-                cells.append(f"{row['mean']:.1f} ± {row['std']:.1f} (n={int(row['count'])})")
+                if row["count"] == 1:  # deterministic method, e.g. zero-shot: no spread
+                    cells.append(f"{row['mean']:.1f} (no labelled images)")
+                else:
+                    cells.append(f"{row['mean']:.1f} ± {row['std']:.1f} (n={int(row['count'])})")
             else:
                 cells.append("")
         lines.append(f"| {method} | " + " | ".join(cells) + " |")

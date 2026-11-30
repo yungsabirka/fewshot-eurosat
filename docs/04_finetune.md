@@ -68,7 +68,7 @@ What this teaches:
   pick the best average (1e-5).
 - **A too-large learning rate destroys the pretrained features** (1e-3: close to random guessing,
   10 %). This is sometimes called *catastrophic forgetting*.
-- **Unfrozen BatchNorm costs 5 to 9 points.** A concrete, explainable effect.
+- **Unfrozen BatchNorm costs 4 to 9 points.** A concrete, explainable effect.
 - 200 steps is not clearly better than 100 (differences are within one std) and costs twice as much,
   so we keep 100.
 

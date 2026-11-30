@@ -36,7 +36,7 @@ Key findings:
    sets** (+2.9 points over ProtoNet at K = 5, +3.4 at K = 10).
 2. **The fewer labels, the gentler the fine-tuning.** On a validation split, a backbone learning rate
    of 1e-5 beat 1e-4 by 10 points at K = 1, while 1e-3 destroyed the pretrained features (15 to 27 %).
-   Freezing BatchNorm statistics was worth 5 to 9 points.
+   Freezing BatchNorm statistics was worth 4 to 9 points.
 3. **A bigger foundation model is not automatically better.** CLIP embeddings were 7 points worse
    than ImageNet ResNet18 for few-shot classification here, and zero-shot CLIP fails on agricultural
    classes whose names are jargon (HerbaceousVegetation 0 %). CLIP is, however, excellent for

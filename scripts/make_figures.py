@@ -39,6 +39,8 @@ ROTATION_PAIRS = {
     "ProtoNet + rotation-avg + TTA": "ProtoNet",
     "Linear probe + rotation-avg + TTA": "Linear probe",
     "Fine-tuning + TTA": "Fine-tuning",
+    "ProtoNet + rotation-avg + soft k-means": "ProtoNet",
+    "Linear probe + rotation-avg + pseudo-labels": "Linear probe",
 }
 TEXT = "#0b0b0b"
 TEXT_MUTED = "#52514e"
@@ -147,6 +149,58 @@ def plot_unlabelled_gain(results: pd.DataFrame) -> None:
     style_axes(ax)
     fig.tight_layout()
     fig.savefig(FIGURES_DIR / "unlabelled_gain.png", dpi=150)
+    plt.close(fig)
+
+
+def plot_v11_summary(results: pd.DataFrame) -> None:
+    """v1.0 baselines (grey) against the best v1.1 combinations (colour)."""
+    series = {  # method: (label, colour, dashed)
+        "ProtoNet": ("ProtoNet (v1.0)", TEXT_MUTED, True),
+        "Fine-tuning": ("Fine-tuning (v1.0)", "#a3a29c", True),
+        "ProtoNet + rotation-avg + soft k-means": (
+            "ProtoNet + rotation-avg + soft k-means (no training)", "#008300", False),
+        "Linear probe + rotation-avg + TTA": ("Linear probe + rotation-avg + TTA", "#eb6834", False),
+    }
+    if not all(m in set(results.method) for m in series):
+        return
+    summary = results.groupby(["method", "k_shot"]).accuracy.agg(["mean", "std"]).reset_index()
+    k_values = [1, 5, 10]
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.8))
+    offsets = np.linspace(-0.03, 0.03, len(series))
+    end_values = {}
+    for offset, (method, (label, color, dashed)) in zip(offsets, series.items()):
+        rows = summary[(summary.method == method) & summary.k_shot.isin(k_values)].sort_values("k_shot")
+        x = rows.k_shot.to_numpy() * 10**offset
+        ax.errorbar(
+            x, rows["mean"], yerr=rows["std"], color=color, linewidth=2,
+            linestyle="--" if dashed else "-", marker="o", markersize=8,
+            markeredgecolor="white", markeredgewidth=1.5, elinewidth=1.5, capsize=4, label=label,
+        )
+        end_values[label] = rows["mean"].iloc[-1]
+
+    label_y = {}
+    for label, value in sorted(end_values.items(), key=lambda item: item[1]):
+        label_y[label] = max(value, max(label_y.values(), default=-np.inf) + 1.8)
+    for label, value in end_values.items():
+        ax.annotate(f"{value:.1f}%", (k_values[-1] * 1.15, label_y[label]), va="center",
+                    fontsize=9, color=TEXT, annotation_clip=False)
+
+    ax.set_xscale("log")
+    ax.set_xticks(k_values, [str(k) for k in k_values])
+    ax.minorticks_off()
+    ax.set_xlim(0.8, 14)
+    ax.set_xlabel("Labelled images per class (K)", color=TEXT)
+    ax.set_ylabel("Test accuracy (%)", color=TEXT)
+    ax.set_title(
+        "v1.1: unlabelled images and rotation averaging lift every K\n"
+        "mean ± std over 20 support sets (fine-tuning: 10), same seeds for all methods",
+        color=TEXT, loc="left", fontsize=11,
+    )
+    ax.legend(frameon=False, loc="lower right", fontsize=8.5)
+    style_axes(ax)
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "accuracy_vs_k_v11.png", dpi=150)
     plt.close(fig)
 
 
@@ -278,6 +332,7 @@ def main() -> None:
     plot_accuracy_vs_k(results)
     plot_unlabelled_gain(results)
     plot_per_class_rotation()
+    plot_v11_summary(results)
     plot_confusion(pd.read_csv(RESULTS_DIR / "confusion_k5.csv"), ["ProtoNet", "Fine-tuning"])
     write_summary(results)
     print(f"Saved figures to {FIGURES_DIR}")

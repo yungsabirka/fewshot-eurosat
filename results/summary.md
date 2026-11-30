@@ -72,3 +72,19 @@ Paired comparison: Fine-tuning + TTA minus baseline on the same support sets (me
 | Baseline | K | Difference (points) | Wins |
 | --- | --- | --- | --- |
 | Fine-tuning | 5 | +1.4 ± 0.4 | 5 / 5 |
+
+Paired comparison: ProtoNet + rotation-avg + soft k-means minus baseline on the same support sets (mean ± std of the per-seed difference, and how many seeds it wins).
+
+| Baseline | K | Difference (points) | Wins |
+| --- | --- | --- | --- |
+| ProtoNet | 1 | +13.3 ± 7.5 | 19 / 20 |
+| ProtoNet | 5 | +4.7 ± 1.6 | 20 / 20 |
+| ProtoNet | 10 | +1.7 ± 1.2 | 18 / 20 |
+
+Paired comparison: Linear probe + rotation-avg + pseudo-labels minus baseline on the same support sets (mean ± std of the per-seed difference, and how many seeds it wins).
+
+| Baseline | K | Difference (points) | Wins |
+| --- | --- | --- | --- |
+| Linear probe | 1 | +11.7 ± 6.3 | 20 / 20 |
+| Linear probe | 5 | +3.0 ± 1.7 | 20 / 20 |
+| Linear probe | 10 | +1.6 ± 1.1 | 19 / 20 |

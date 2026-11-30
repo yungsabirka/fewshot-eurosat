@@ -204,6 +204,53 @@ def plot_v11_summary(results: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def plot_novel_classes() -> None:
+    """v1.2: 5-way ProtoNet on classes the body never trained on, one panel per direction."""
+    path = RESULTS_DIR / "novel_classes.csv"
+    if not path.exists():
+        return
+    table = pd.read_csv(path)
+    style = {  # body: (colour, dashed)
+        "ImageNet (frozen)": (TEXT_MUTED, True),
+        "Base-trained (supervised)": ("#1baf7a", False),
+        "Base-trained (episodic)": ("#2a78d6", False),
+    }
+    group_names = {
+        "A": "Crop, HerbVeg, Industrial, PermCrop, River",
+        "B": "Forest, Highway, Pasture, Residential, SeaLake",
+    }
+    k_values = sorted(table.k_shot.unique())
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.4), sharey=True)
+    for ax, test_group in zip(axes, ("B", "A")):
+        part = table[table.test_group == test_group]
+        summary = part.groupby(["body", "k_shot"]).accuracy.agg(["mean", "std"]).reset_index()
+        offsets = np.linspace(-0.03, 0.03, len(style))
+        for offset, (body, (color, dashed)) in zip(offsets, style.items()):
+            rows = summary[summary.body == body].sort_values("k_shot")
+            ax.errorbar(
+                rows.k_shot * 10**offset, rows["mean"], yerr=rows["std"], color=color,
+                linewidth=2, linestyle="--" if dashed else "-", marker="o", markersize=7,
+                markeredgecolor="white", markeredgewidth=1.5, elinewidth=1.5, capsize=4,
+                label=body,
+            )
+        ax.set_xscale("log")
+        ax.set_xticks(k_values, [str(k) for k in k_values])
+        ax.minorticks_off()
+        ax.set_xlabel("Labelled images per new class (K)", color=TEXT)
+        ax.set_title(f"Test on new classes: {group_names[test_group]}",
+                     color=TEXT, loc="left", fontsize=9.5)
+        style_axes(ax)
+    axes[0].set_ylabel("5-way test accuracy (%)", color=TEXT)
+    axes[1].legend(frameon=False, loc="lower right", fontsize=8.5)
+    fig.suptitle(
+        "v1.2: ProtoNet on 5 classes the body never trained on (body trained on the other 5)",
+        color=TEXT, fontsize=11, x=0.01, ha="left",
+    )
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "novel_classes.png", dpi=150)
+    plt.close(fig)
+
+
 def plot_per_class_rotation() -> None:
     """Dumbbell chart: per-class accuracy of ProtoNet before and after rotation averaging (K = 5)."""
     path = RESULTS_DIR / "per_class_rotation.csv"
@@ -333,6 +380,7 @@ def main() -> None:
     plot_unlabelled_gain(results)
     plot_per_class_rotation()
     plot_v11_summary(results)
+    plot_novel_classes()
     plot_confusion(pd.read_csv(RESULTS_DIR / "confusion_k5.csv"), ["ProtoNet", "Fine-tuning"])
     write_summary(results)
     print(f"Saved figures to {FIGURES_DIR}")

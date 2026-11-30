@@ -1,0 +1,7 @@
+method,true,predicted,count,percent_of_true_class
+ProtoNet,River,Highway,1944,19.44
+ProtoNet,Highway,River,1636,16.36
+ProtoNet,Residential,HerbaceousVegetation,1348,11.23
+ProtoNet,River,Pasture,1104,11.04
+ProtoNet,PermanentCrop,HerbaceousVegetation,929,9.29
+ProtoNet,HerbaceousVegetation,Forest,1028,8.57

@@ -210,3 +210,488 @@ CLIP ProtoNet,10,16,69.926
 CLIP ProtoNet,10,17,75.296
 CLIP ProtoNet,10,18,75.796
 CLIP ProtoNet,10,19,73.296
+ProtoNet + soft k-means,1,0,66.37
+ProtoNet + soft k-means (transductive),1,0,65.444
+Linear probe + pseudo-labels,1,0,70.63
+ProtoNet + soft k-means,1,1,71.167
+ProtoNet + soft k-means (transductive),1,1,71.389
+Linear probe + pseudo-labels,1,1,60.574
+ProtoNet + soft k-means,1,2,75.778
+ProtoNet + soft k-means (transductive),1,2,73.278
+Linear probe + pseudo-labels,1,2,71.63
+ProtoNet + soft k-means,1,3,77.148
+ProtoNet + soft k-means (transductive),1,3,75.741
+Linear probe + pseudo-labels,1,3,68.0
+ProtoNet + soft k-means,1,4,59.241
+ProtoNet + soft k-means (transductive),1,4,59.852
+Linear probe + pseudo-labels,1,4,56.667
+ProtoNet + soft k-means,1,5,69.944
+ProtoNet + soft k-means (transductive),1,5,70.444
+Linear probe + pseudo-labels,1,5,69.204
+ProtoNet + soft k-means,1,6,66.333
+ProtoNet + soft k-means (transductive),1,6,68.0
+Linear probe + pseudo-labels,1,6,62.537
+ProtoNet + soft k-means,1,7,49.204
+ProtoNet + soft k-means (transductive),1,7,46.389
+Linear probe + pseudo-labels,1,7,62.241
+ProtoNet + soft k-means,1,8,67.537
+ProtoNet + soft k-means (transductive),1,8,67.556
+Linear probe + pseudo-labels,1,8,58.315
+ProtoNet + soft k-means,1,9,70.852
+ProtoNet + soft k-means (transductive),1,9,71.019
+Linear probe + pseudo-labels,1,9,67.593
+ProtoNet + soft k-means,1,10,67.648
+ProtoNet + soft k-means (transductive),1,10,67.019
+Linear probe + pseudo-labels,1,10,68.574
+ProtoNet + soft k-means,1,11,65.426
+ProtoNet + soft k-means (transductive),1,11,64.741
+Linear probe + pseudo-labels,1,11,66.037
+ProtoNet + soft k-means,1,12,45.259
+ProtoNet + soft k-means (transductive),1,12,46.148
+Linear probe + pseudo-labels,1,12,47.037
+ProtoNet + soft k-means,1,13,79.704
+ProtoNet + soft k-means (transductive),1,13,79.0
+Linear probe + pseudo-labels,1,13,72.185
+ProtoNet + soft k-means,1,14,80.444
+ProtoNet + soft k-means (transductive),1,14,76.296
+Linear probe + pseudo-labels,1,14,78.389
+ProtoNet + soft k-means,1,15,63.852
+ProtoNet + soft k-means (transductive),1,15,77.13
+Linear probe + pseudo-labels,1,15,75.259
+ProtoNet + soft k-means,1,16,60.13
+ProtoNet + soft k-means (transductive),1,16,59.481
+Linear probe + pseudo-labels,1,16,60.889
+ProtoNet + soft k-means,1,17,66.944
+ProtoNet + soft k-means (transductive),1,17,66.667
+Linear probe + pseudo-labels,1,17,65.889
+ProtoNet + soft k-means,1,18,54.315
+ProtoNet + soft k-means (transductive),1,18,56.87
+Linear probe + pseudo-labels,1,18,76.722
+ProtoNet + soft k-means,1,19,65.426
+ProtoNet + soft k-means (transductive),1,19,64.759
+Linear probe + pseudo-labels,1,19,48.722
+ProtoNet + soft k-means,5,0,80.963
+ProtoNet + soft k-means (transductive),5,0,81.352
+Linear probe + pseudo-labels,5,0,80.185
+ProtoNet + soft k-means,5,1,80.963
+ProtoNet + soft k-means (transductive),5,1,81.296
+Linear probe + pseudo-labels,5,1,79.593
+ProtoNet + soft k-means,5,2,79.648
+ProtoNet + soft k-means (transductive),5,2,79.556
+Linear probe + pseudo-labels,5,2,81.093
+ProtoNet + soft k-means,5,3,81.241
+ProtoNet + soft k-means (transductive),5,3,81.111
+Linear probe + pseudo-labels,5,3,78.148
+ProtoNet + soft k-means,5,4,81.5
+ProtoNet + soft k-means (transductive),5,4,81.926
+Linear probe + pseudo-labels,5,4,78.481
+ProtoNet + soft k-means,5,5,80.222
+ProtoNet + soft k-means (transductive),5,5,80.556
+Linear probe + pseudo-labels,5,5,79.056
+ProtoNet + soft k-means,5,6,80.815
+ProtoNet + soft k-means (transductive),5,6,80.315
+Linear probe + pseudo-labels,5,6,79.315
+ProtoNet + soft k-means,5,7,79.519
+ProtoNet + soft k-means (transductive),5,7,78.519
+Linear probe + pseudo-labels,5,7,78.259
+ProtoNet + soft k-means,5,8,80.111
+ProtoNet + soft k-means (transductive),5,8,80.222
+Linear probe + pseudo-labels,5,8,78.778
+ProtoNet + soft k-means,5,9,80.056
+ProtoNet + soft k-means (transductive),5,9,79.722
+Linear probe + pseudo-labels,5,9,80.37
+ProtoNet + soft k-means,5,10,80.556
+ProtoNet + soft k-means (transductive),5,10,79.796
+Linear probe + pseudo-labels,5,10,78.444
+ProtoNet + soft k-means,5,11,80.407
+ProtoNet + soft k-means (transductive),5,11,79.889
+Linear probe + pseudo-labels,5,11,75.611
+ProtoNet + soft k-means,5,12,80.778
+ProtoNet + soft k-means (transductive),5,12,81.704
+Linear probe + pseudo-labels,5,12,78.685
+ProtoNet + soft k-means,5,13,81.148
+ProtoNet + soft k-means (transductive),5,13,81.796
+Linear probe + pseudo-labels,5,13,81.852
+ProtoNet + soft k-means,5,14,77.833
+ProtoNet + soft k-means (transductive),5,14,77.37
+Linear probe + pseudo-labels,5,14,79.778
+ProtoNet + soft k-means,5,15,79.907
+ProtoNet + soft k-means (transductive),5,15,78.444
+Linear probe + pseudo-labels,5,15,78.685
+ProtoNet + soft k-means,5,16,80.426
+ProtoNet + soft k-means (transductive),5,16,79.556
+Linear probe + pseudo-labels,5,16,78.648
+ProtoNet + soft k-means,5,17,81.0
+ProtoNet + soft k-means (transductive),5,17,80.759
+Linear probe + pseudo-labels,5,17,79.704
+ProtoNet + soft k-means,5,18,79.963
+ProtoNet + soft k-means (transductive),5,18,79.148
+Linear probe + pseudo-labels,5,18,78.056
+ProtoNet + soft k-means,5,19,80.074
+ProtoNet + soft k-means (transductive),5,19,78.926
+Linear probe + pseudo-labels,5,19,80.833
+ProtoNet + soft k-means,10,0,82.056
+ProtoNet + soft k-means (transductive),10,0,83.241
+Linear probe + pseudo-labels,10,0,84.111
+ProtoNet + soft k-means,10,1,81.741
+ProtoNet + soft k-means (transductive),10,1,82.056
+Linear probe + pseudo-labels,10,1,83.185
+ProtoNet + soft k-means,10,2,80.611
+ProtoNet + soft k-means (transductive),10,2,79.315
+Linear probe + pseudo-labels,10,2,82.5
+ProtoNet + soft k-means,10,3,81.222
+ProtoNet + soft k-means (transductive),10,3,81.648
+Linear probe + pseudo-labels,10,3,84.519
+ProtoNet + soft k-means,10,4,81.037
+ProtoNet + soft k-means (transductive),10,4,80.63
+Linear probe + pseudo-labels,10,4,82.185
+ProtoNet + soft k-means,10,5,81.167
+ProtoNet + soft k-means (transductive),10,5,82.111
+Linear probe + pseudo-labels,10,5,82.963
+ProtoNet + soft k-means,10,6,81.574
+ProtoNet + soft k-means (transductive),10,6,82.426
+Linear probe + pseudo-labels,10,6,83.815
+ProtoNet + soft k-means,10,7,81.389
+ProtoNet + soft k-means (transductive),10,7,81.833
+Linear probe + pseudo-labels,10,7,82.5
+ProtoNet + soft k-means,10,8,81.481
+ProtoNet + soft k-means (transductive),10,8,81.815
+Linear probe + pseudo-labels,10,8,82.593
+ProtoNet + soft k-means,10,9,81.352
+ProtoNet + soft k-means (transductive),10,9,81.019
+Linear probe + pseudo-labels,10,9,84.259
+ProtoNet + soft k-means,10,10,81.778
+ProtoNet + soft k-means (transductive),10,10,83.167
+Linear probe + pseudo-labels,10,10,82.537
+ProtoNet + soft k-means,10,11,81.111
+ProtoNet + soft k-means (transductive),10,11,80.852
+Linear probe + pseudo-labels,10,11,80.63
+ProtoNet + soft k-means,10,12,81.204
+ProtoNet + soft k-means (transductive),10,12,81.796
+Linear probe + pseudo-labels,10,12,83.426
+ProtoNet + soft k-means,10,13,80.889
+ProtoNet + soft k-means (transductive),10,13,81.704
+Linear probe + pseudo-labels,10,13,82.667
+ProtoNet + soft k-means,10,14,81.481
+ProtoNet + soft k-means (transductive),10,14,82.093
+Linear probe + pseudo-labels,10,14,84.074
+ProtoNet + soft k-means,10,15,81.5
+ProtoNet + soft k-means (transductive),10,15,81.333
+Linear probe + pseudo-labels,10,15,82.704
+ProtoNet + soft k-means,10,16,80.056
+ProtoNet + soft k-means (transductive),10,16,78.833
+Linear probe + pseudo-labels,10,16,82.667
+ProtoNet + soft k-means,10,17,81.148
+ProtoNet + soft k-means (transductive),10,17,81.37
+Linear probe + pseudo-labels,10,17,82.722
+ProtoNet + soft k-means,10,18,81.722
+ProtoNet + soft k-means (transductive),10,18,82.167
+Linear probe + pseudo-labels,10,18,82.093
+ProtoNet + soft k-means,10,19,80.889
+ProtoNet + soft k-means (transductive),10,19,81.148
+Linear probe + pseudo-labels,10,19,82.278
+ProtoNet + rotation-avg prototypes,1,0,60.037
+ProtoNet + rotation-avg + TTA,1,0,61.444
+Linear probe + rotation-avg + TTA,1,0,60.981
+ProtoNet + rotation-avg prototypes,1,1,54.259
+ProtoNet + rotation-avg + TTA,1,1,54.611
+Linear probe + rotation-avg + TTA,1,1,54.815
+ProtoNet + rotation-avg prototypes,1,2,64.926
+ProtoNet + rotation-avg + TTA,1,2,65.981
+Linear probe + rotation-avg + TTA,1,2,65.889
+ProtoNet + rotation-avg prototypes,1,3,59.481
+ProtoNet + rotation-avg + TTA,1,3,60.019
+Linear probe + rotation-avg + TTA,1,3,62.556
+ProtoNet + rotation-avg prototypes,1,4,52.444
+ProtoNet + rotation-avg + TTA,1,4,54.185
+Linear probe + rotation-avg + TTA,1,4,54.574
+ProtoNet + rotation-avg prototypes,1,5,59.074
+ProtoNet + rotation-avg + TTA,1,5,60.111
+Linear probe + rotation-avg + TTA,1,5,60.833
+ProtoNet + rotation-avg prototypes,1,6,58.333
+ProtoNet + rotation-avg + TTA,1,6,59.444
+Linear probe + rotation-avg + TTA,1,6,59.759
+ProtoNet + rotation-avg prototypes,1,7,47.407
+ProtoNet + rotation-avg + TTA,1,7,48.296
+Linear probe + rotation-avg + TTA,1,7,50.278
+ProtoNet + rotation-avg prototypes,1,8,57.278
+ProtoNet + rotation-avg + TTA,1,8,57.167
+Linear probe + rotation-avg + TTA,1,8,59.574
+ProtoNet + rotation-avg prototypes,1,9,57.5
+ProtoNet + rotation-avg + TTA,1,9,60.537
+Linear probe + rotation-avg + TTA,1,9,58.5
+ProtoNet + rotation-avg prototypes,1,10,64.315
+ProtoNet + rotation-avg + TTA,1,10,66.556
+Linear probe + rotation-avg + TTA,1,10,66.426
+ProtoNet + rotation-avg prototypes,1,11,53.704
+ProtoNet + rotation-avg + TTA,1,11,54.944
+Linear probe + rotation-avg + TTA,1,11,56.796
+ProtoNet + rotation-avg prototypes,1,12,52.296
+ProtoNet + rotation-avg + TTA,1,12,53.593
+Linear probe + rotation-avg + TTA,1,12,52.463
+ProtoNet + rotation-avg prototypes,1,13,63.833
+ProtoNet + rotation-avg + TTA,1,13,65.204
+Linear probe + rotation-avg + TTA,1,13,68.833
+ProtoNet + rotation-avg prototypes,1,14,65.0
+ProtoNet + rotation-avg + TTA,1,14,65.407
+Linear probe + rotation-avg + TTA,1,14,66.741
+ProtoNet + rotation-avg prototypes,1,15,60.148
+ProtoNet + rotation-avg + TTA,1,15,61.667
+Linear probe + rotation-avg + TTA,1,15,62.926
+ProtoNet + rotation-avg prototypes,1,16,57.519
+ProtoNet + rotation-avg + TTA,1,16,58.648
+Linear probe + rotation-avg + TTA,1,16,61.741
+ProtoNet + rotation-avg prototypes,1,17,60.741
+ProtoNet + rotation-avg + TTA,1,17,61.519
+Linear probe + rotation-avg + TTA,1,17,62.167
+ProtoNet + rotation-avg prototypes,1,18,53.222
+ProtoNet + rotation-avg + TTA,1,18,55.611
+Linear probe + rotation-avg + TTA,1,18,56.963
+ProtoNet + rotation-avg prototypes,1,19,49.685
+ProtoNet + rotation-avg + TTA,1,19,51.167
+Linear probe + rotation-avg + TTA,1,19,54.778
+ProtoNet + rotation-avg prototypes,5,0,80.407
+ProtoNet + rotation-avg + TTA,5,0,81.611
+Linear probe + rotation-avg + TTA,5,0,83.611
+ProtoNet + rotation-avg prototypes,5,1,80.63
+ProtoNet + rotation-avg + TTA,5,1,82.185
+Linear probe + rotation-avg + TTA,5,1,83.926
+ProtoNet + rotation-avg prototypes,5,2,78.926
+ProtoNet + rotation-avg + TTA,5,2,80.204
+Linear probe + rotation-avg + TTA,5,2,83.37
+ProtoNet + rotation-avg prototypes,5,3,77.704
+ProtoNet + rotation-avg + TTA,5,3,79.093
+Linear probe + rotation-avg + TTA,5,3,80.685
+ProtoNet + rotation-avg prototypes,5,4,79.074
+ProtoNet + rotation-avg + TTA,5,4,81.074
+Linear probe + rotation-avg + TTA,5,4,83.37
+ProtoNet + rotation-avg prototypes,5,5,79.185
+ProtoNet + rotation-avg + TTA,5,5,80.815
+Linear probe + rotation-avg + TTA,5,5,82.222
+ProtoNet + rotation-avg prototypes,5,6,76.463
+ProtoNet + rotation-avg + TTA,5,6,78.111
+Linear probe + rotation-avg + TTA,5,6,80.611
+ProtoNet + rotation-avg prototypes,5,7,77.944
+ProtoNet + rotation-avg + TTA,5,7,79.13
+Linear probe + rotation-avg + TTA,5,7,81.759
+ProtoNet + rotation-avg prototypes,5,8,77.259
+ProtoNet + rotation-avg + TTA,5,8,79.648
+Linear probe + rotation-avg + TTA,5,8,82.019
+ProtoNet + rotation-avg prototypes,5,9,78.815
+ProtoNet + rotation-avg + TTA,5,9,79.889
+Linear probe + rotation-avg + TTA,5,9,82.315
+ProtoNet + rotation-avg prototypes,5,10,80.296
+ProtoNet + rotation-avg + TTA,5,10,82.111
+Linear probe + rotation-avg + TTA,5,10,83.926
+ProtoNet + rotation-avg prototypes,5,11,75.556
+ProtoNet + rotation-avg + TTA,5,11,77.352
+Linear probe + rotation-avg + TTA,5,11,78.278
+ProtoNet + rotation-avg prototypes,5,12,79.5
+ProtoNet + rotation-avg + TTA,5,12,81.37
+Linear probe + rotation-avg + TTA,5,12,82.407
+ProtoNet + rotation-avg prototypes,5,13,80.944
+ProtoNet + rotation-avg + TTA,5,13,82.278
+Linear probe + rotation-avg + TTA,5,13,84.37
+ProtoNet + rotation-avg prototypes,5,14,76.37
+ProtoNet + rotation-avg + TTA,5,14,77.574
+Linear probe + rotation-avg + TTA,5,14,80.519
+ProtoNet + rotation-avg prototypes,5,15,76.981
+ProtoNet + rotation-avg + TTA,5,15,77.87
+Linear probe + rotation-avg + TTA,5,15,80.019
+ProtoNet + rotation-avg prototypes,5,16,79.222
+ProtoNet + rotation-avg + TTA,5,16,80.222
+Linear probe + rotation-avg + TTA,5,16,81.685
+ProtoNet + rotation-avg prototypes,5,17,77.981
+ProtoNet + rotation-avg + TTA,5,17,79.296
+Linear probe + rotation-avg + TTA,5,17,81.833
+ProtoNet + rotation-avg prototypes,5,18,76.296
+ProtoNet + rotation-avg + TTA,5,18,77.907
+Linear probe + rotation-avg + TTA,5,18,79.074
+ProtoNet + rotation-avg prototypes,5,19,77.093
+ProtoNet + rotation-avg + TTA,5,19,78.741
+Linear probe + rotation-avg + TTA,5,19,81.889
+ProtoNet + rotation-avg prototypes,10,0,82.611
+ProtoNet + rotation-avg + TTA,10,0,84.259
+Linear probe + rotation-avg + TTA,10,0,87.87
+ProtoNet + rotation-avg prototypes,10,1,81.222
+ProtoNet + rotation-avg + TTA,10,1,82.815
+Linear probe + rotation-avg + TTA,10,1,85.833
+ProtoNet + rotation-avg prototypes,10,2,80.333
+ProtoNet + rotation-avg + TTA,10,2,81.667
+Linear probe + rotation-avg + TTA,10,2,84.056
+ProtoNet + rotation-avg prototypes,10,3,82.778
+ProtoNet + rotation-avg + TTA,10,3,84.759
+Linear probe + rotation-avg + TTA,10,3,86.37
+ProtoNet + rotation-avg prototypes,10,4,82.444
+ProtoNet + rotation-avg + TTA,10,4,83.741
+Linear probe + rotation-avg + TTA,10,4,86.907
+ProtoNet + rotation-avg prototypes,10,5,82.963
+ProtoNet + rotation-avg + TTA,10,5,84.296
+Linear probe + rotation-avg + TTA,10,5,87.185
+ProtoNet + rotation-avg prototypes,10,6,83.241
+ProtoNet + rotation-avg + TTA,10,6,84.889
+Linear probe + rotation-avg + TTA,10,6,87.074
+ProtoNet + rotation-avg prototypes,10,7,82.13
+ProtoNet + rotation-avg + TTA,10,7,83.704
+Linear probe + rotation-avg + TTA,10,7,85.63
+ProtoNet + rotation-avg prototypes,10,8,81.259
+ProtoNet + rotation-avg + TTA,10,8,82.741
+Linear probe + rotation-avg + TTA,10,8,85.722
+ProtoNet + rotation-avg prototypes,10,9,81.796
+ProtoNet + rotation-avg + TTA,10,9,83.519
+Linear probe + rotation-avg + TTA,10,9,86.593
+ProtoNet + rotation-avg prototypes,10,10,83.519
+ProtoNet + rotation-avg + TTA,10,10,85.0
+Linear probe + rotation-avg + TTA,10,10,86.926
+ProtoNet + rotation-avg prototypes,10,11,79.444
+ProtoNet + rotation-avg + TTA,10,11,81.481
+Linear probe + rotation-avg + TTA,10,11,85.296
+ProtoNet + rotation-avg prototypes,10,12,80.296
+ProtoNet + rotation-avg + TTA,10,12,81.426
+Linear probe + rotation-avg + TTA,10,12,86.574
+ProtoNet + rotation-avg prototypes,10,13,82.333
+ProtoNet + rotation-avg + TTA,10,13,84.241
+Linear probe + rotation-avg + TTA,10,13,87.111
+ProtoNet + rotation-avg prototypes,10,14,82.444
+ProtoNet + rotation-avg + TTA,10,14,84.204
+Linear probe + rotation-avg + TTA,10,14,87.148
+ProtoNet + rotation-avg prototypes,10,15,81.315
+ProtoNet + rotation-avg + TTA,10,15,82.444
+Linear probe + rotation-avg + TTA,10,15,85.5
+ProtoNet + rotation-avg prototypes,10,16,80.852
+ProtoNet + rotation-avg + TTA,10,16,81.407
+Linear probe + rotation-avg + TTA,10,16,85.407
+ProtoNet + rotation-avg prototypes,10,17,82.0
+ProtoNet + rotation-avg + TTA,10,17,83.722
+Linear probe + rotation-avg + TTA,10,17,86.019
+ProtoNet + rotation-avg prototypes,10,18,81.5
+ProtoNet + rotation-avg + TTA,10,18,82.778
+Linear probe + rotation-avg + TTA,10,18,84.556
+ProtoNet + rotation-avg prototypes,10,19,81.722
+ProtoNet + rotation-avg + TTA,10,19,82.704
+Linear probe + rotation-avg + TTA,10,19,85.833
+Fine-tuning + TTA,5,0,81.759
+Fine-tuning + TTA,5,1,84.0
+Fine-tuning + TTA,5,2,82.426
+Fine-tuning + TTA,5,3,78.722
+Fine-tuning + TTA,5,4,84.0
+ProtoNet + rotation-avg + soft k-means,1,0,81.407
+Linear probe + rotation-avg + pseudo-labels,1,0,79.37
+ProtoNet + rotation-avg + soft k-means,1,1,67.241
+Linear probe + rotation-avg + pseudo-labels,1,1,63.019
+ProtoNet + rotation-avg + soft k-means,1,2,78.722
+Linear probe + rotation-avg + pseudo-labels,1,2,72.741
+ProtoNet + rotation-avg + soft k-means,1,3,78.611
+Linear probe + rotation-avg + pseudo-labels,1,3,70.315
+ProtoNet + rotation-avg + soft k-means,1,4,61.296
+Linear probe + rotation-avg + pseudo-labels,1,4,58.204
+ProtoNet + rotation-avg + soft k-means,1,5,70.222
+Linear probe + rotation-avg + pseudo-labels,1,5,62.352
+ProtoNet + rotation-avg + soft k-means,1,6,71.833
+Linear probe + rotation-avg + pseudo-labels,1,6,69.611
+ProtoNet + rotation-avg + soft k-means,1,7,77.815
+Linear probe + rotation-avg + pseudo-labels,1,7,71.815
+ProtoNet + rotation-avg + soft k-means,1,8,69.519
+Linear probe + rotation-avg + pseudo-labels,1,8,63.278
+ProtoNet + rotation-avg + soft k-means,1,9,73.556
+Linear probe + rotation-avg + pseudo-labels,1,9,70.333
+ProtoNet + rotation-avg + soft k-means,1,10,68.833
+Linear probe + rotation-avg + pseudo-labels,1,10,73.333
+ProtoNet + rotation-avg + soft k-means,1,11,61.63
+Linear probe + rotation-avg + pseudo-labels,1,11,67.111
+ProtoNet + rotation-avg + soft k-means,1,12,53.204
+Linear probe + rotation-avg + pseudo-labels,1,12,61.759
+ProtoNet + rotation-avg + soft k-means,1,13,81.704
+Linear probe + rotation-avg + pseudo-labels,1,13,74.185
+ProtoNet + rotation-avg + soft k-means,1,14,75.556
+Linear probe + rotation-avg + pseudo-labels,1,14,77.5
+ProtoNet + rotation-avg + soft k-means,1,15,63.296
+Linear probe + rotation-avg + pseudo-labels,1,15,74.611
+ProtoNet + rotation-avg + soft k-means,1,16,73.056
+Linear probe + rotation-avg + pseudo-labels,1,16,61.611
+ProtoNet + rotation-avg + soft k-means,1,17,68.352
+Linear probe + rotation-avg + pseudo-labels,1,17,67.37
+ProtoNet + rotation-avg + soft k-means,1,18,52.519
+Linear probe + rotation-avg + pseudo-labels,1,18,75.833
+ProtoNet + rotation-avg + soft k-means,1,19,66.667
+Linear probe + rotation-avg + pseudo-labels,1,19,58.463
+ProtoNet + rotation-avg + soft k-means,5,0,82.574
+Linear probe + rotation-avg + pseudo-labels,5,0,82.759
+ProtoNet + rotation-avg + soft k-means,5,1,82.426
+Linear probe + rotation-avg + pseudo-labels,5,1,81.722
+ProtoNet + rotation-avg + soft k-means,5,2,81.593
+Linear probe + rotation-avg + pseudo-labels,5,2,83.593
+ProtoNet + rotation-avg + soft k-means,5,3,82.611
+Linear probe + rotation-avg + pseudo-labels,5,3,79.796
+ProtoNet + rotation-avg + soft k-means,5,4,82.963
+Linear probe + rotation-avg + pseudo-labels,5,4,80.5
+ProtoNet + rotation-avg + soft k-means,5,5,81.833
+Linear probe + rotation-avg + pseudo-labels,5,5,82.444
+ProtoNet + rotation-avg + soft k-means,5,6,82.574
+Linear probe + rotation-avg + pseudo-labels,5,6,81.981
+ProtoNet + rotation-avg + soft k-means,5,7,81.333
+Linear probe + rotation-avg + pseudo-labels,5,7,80.278
+ProtoNet + rotation-avg + soft k-means,5,8,82.185
+Linear probe + rotation-avg + pseudo-labels,5,8,81.63
+ProtoNet + rotation-avg + soft k-means,5,9,81.852
+Linear probe + rotation-avg + pseudo-labels,5,9,81.852
+ProtoNet + rotation-avg + soft k-means,5,10,82.056
+Linear probe + rotation-avg + pseudo-labels,5,10,81.796
+ProtoNet + rotation-avg + soft k-means,5,11,82.389
+Linear probe + rotation-avg + pseudo-labels,5,11,81.833
+ProtoNet + rotation-avg + soft k-means,5,12,82.519
+Linear probe + rotation-avg + pseudo-labels,5,12,80.852
+ProtoNet + rotation-avg + soft k-means,5,13,82.389
+Linear probe + rotation-avg + pseudo-labels,5,13,84.574
+ProtoNet + rotation-avg + soft k-means,5,14,79.204
+Linear probe + rotation-avg + pseudo-labels,5,14,82.259
+ProtoNet + rotation-avg + soft k-means,5,15,82.333
+Linear probe + rotation-avg + pseudo-labels,5,15,81.5
+ProtoNet + rotation-avg + soft k-means,5,16,81.685
+Linear probe + rotation-avg + pseudo-labels,5,16,80.963
+ProtoNet + rotation-avg + soft k-means,5,17,82.37
+Linear probe + rotation-avg + pseudo-labels,5,17,82.185
+ProtoNet + rotation-avg + soft k-means,5,18,81.407
+Linear probe + rotation-avg + pseudo-labels,5,18,82.648
+ProtoNet + rotation-avg + soft k-means,5,19,81.778
+Linear probe + rotation-avg + pseudo-labels,5,19,82.167
+ProtoNet + rotation-avg + soft k-means,10,0,83.278
+Linear probe + rotation-avg + pseudo-labels,10,0,86.222
+ProtoNet + rotation-avg + soft k-means,10,1,83.074
+Linear probe + rotation-avg + pseudo-labels,10,1,85.259
+ProtoNet + rotation-avg + soft k-means,10,2,82.259
+Linear probe + rotation-avg + pseudo-labels,10,2,84.759
+ProtoNet + rotation-avg + soft k-means,10,3,82.611
+Linear probe + rotation-avg + pseudo-labels,10,3,86.0
+ProtoNet + rotation-avg + soft k-means,10,4,83.13
+Linear probe + rotation-avg + pseudo-labels,10,4,84.833
+ProtoNet + rotation-avg + soft k-means,10,5,82.685
+Linear probe + rotation-avg + pseudo-labels,10,5,84.963
+ProtoNet + rotation-avg + soft k-means,10,6,82.907
+Linear probe + rotation-avg + pseudo-labels,10,6,86.944
+ProtoNet + rotation-avg + soft k-means,10,7,82.759
+Linear probe + rotation-avg + pseudo-labels,10,7,84.519
+ProtoNet + rotation-avg + soft k-means,10,8,83.019
+Linear probe + rotation-avg + pseudo-labels,10,8,84.537
+ProtoNet + rotation-avg + soft k-means,10,9,83.167
+Linear probe + rotation-avg + pseudo-labels,10,9,85.185
+ProtoNet + rotation-avg + soft k-means,10,10,83.074
+Linear probe + rotation-avg + pseudo-labels,10,10,84.704
+ProtoNet + rotation-avg + soft k-means,10,11,82.556
+Linear probe + rotation-avg + pseudo-labels,10,11,83.056
+ProtoNet + rotation-avg + soft k-means,10,12,83.037
+Linear probe + rotation-avg + pseudo-labels,10,12,85.963
+ProtoNet + rotation-avg + soft k-means,10,13,82.685
+Linear probe + rotation-avg + pseudo-labels,10,13,85.981
+ProtoNet + rotation-avg + soft k-means,10,14,83.148
+Linear probe + rotation-avg + pseudo-labels,10,14,85.778
+ProtoNet + rotation-avg + soft k-means,10,15,82.463
+Linear probe + rotation-avg + pseudo-labels,10,15,84.185
+ProtoNet + rotation-avg + soft k-means,10,16,82.963
+Linear probe + rotation-avg + pseudo-labels,10,16,84.704
+ProtoNet + rotation-avg + soft k-means,10,17,82.741
+Linear probe + rotation-avg + pseudo-labels,10,17,84.685
+ProtoNet + rotation-avg + soft k-means,10,18,82.963
+Linear probe + rotation-avg + pseudo-labels,10,18,84.759
+ProtoNet + rotation-avg + soft k-means,10,19,82.37
+Linear probe + rotation-avg + pseudo-labels,10,19,84.519

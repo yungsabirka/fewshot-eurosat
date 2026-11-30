@@ -25,6 +25,7 @@ from fewshot_eurosat.data import (
     eval_transform,
     train_transform,
 )
+from fewshot_eurosat.features import DIHEDRAL_VIEWS, dihedral_view
 from fewshot_eurosat.models import build_resnet18, get_device
 
 
@@ -164,3 +165,28 @@ def evaluate_finetune(
     model = finetune_resnet18(base, support_idx, config, seed)
     predictions, labels = predict(model, eval_loader)
     return float((predictions == labels).mean()), predictions
+
+
+@torch.no_grad()
+def predict_with_tta(
+    model: nn.Module, loader: DataLoader, device: torch.device | None = None
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Test-time augmentation: average class probabilities over the 8 rotations/flips.
+
+    Returns (plain predictions, TTA predictions, labels) from the same model, so
+    the two can be compared image by image.
+    """
+    device = device or get_device()
+    model = model.to(device).eval()
+    plain, tta, all_labels = [], [], []
+    for images, labels in loader:
+        images = images.to(device)
+        with torch.autocast(device.type, enabled=device.type == "cuda"):
+            probabilities = [
+                torch.softmax(model(dihedral_view(images, k, flip)).float(), dim=1)
+                for k, flip in DIHEDRAL_VIEWS
+            ]
+        plain.append(probabilities[0].argmax(dim=1).cpu())  # view 0 = the original image
+        tta.append(torch.stack(probabilities).mean(dim=0).argmax(dim=1).cpu())
+        all_labels.append(torch.as_tensor(labels))
+    return torch.cat(plain).numpy(), torch.cat(tta).numpy(), torch.cat(all_labels).numpy()

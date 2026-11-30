@@ -27,6 +27,21 @@ METHOD_COLORS = {
     "CLIP ProtoNet": "#6250d6",
     "CLIP zero-shot": "#e87ba4",
 }
+# Methods that also use unlabelled images, each paired with the method it improves.
+GAIN_PAIRS = {
+    "ProtoNet + soft k-means": ("ProtoNet", "#008300"),
+    "ProtoNet + soft k-means (transductive)": ("ProtoNet", "#eda100"),
+    "Linear probe + pseudo-labels": ("Linear probe", "#e34948"),
+}
+# Rotation-averaged variants and their v1.0 counterparts (paired tables only).
+ROTATION_PAIRS = {
+    "ProtoNet + rotation-avg prototypes": "ProtoNet",
+    "ProtoNet + rotation-avg + TTA": "ProtoNet",
+    "Linear probe + rotation-avg + TTA": "Linear probe",
+    "Fine-tuning + TTA": "Fine-tuning",
+    "ProtoNet + rotation-avg + soft k-means": "ProtoNet",
+    "Linear probe + rotation-avg + pseudo-labels": "Linear probe",
+}
 TEXT = "#0b0b0b"
 TEXT_MUTED = "#52514e"
 GRID = "#e4e3df"
@@ -96,6 +111,136 @@ def plot_accuracy_vs_k(results: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def plot_unlabelled_gain(results: pd.DataFrame) -> None:
+    """Paired gain (method minus its base, same support set) against K."""
+    wide = results.pivot_table(index=["k_shot", "seed"], columns="method", values="accuracy")
+    methods = [m for m in GAIN_PAIRS if m in wide]
+    if not methods:
+        return
+    k_values = [k for k in sorted(results.k_shot.unique()) if k > 0]
+    positions = np.arange(len(k_values))
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.6))
+    ax.axhline(0, color=TEXT_MUTED, linewidth=1)
+    offsets = np.linspace(-0.27, 0.27, len(methods))
+    for offset, method in zip(offsets, methods):
+        base, color = GAIN_PAIRS[method]
+        gain = (wide[method] - wide[base]).dropna().groupby(level="k_shot").agg(["mean", "std"])
+        gain = gain.loc[k_values]
+        ax.errorbar(
+            positions + offset, gain["mean"], yerr=gain["std"], color=color, linewidth=0,
+            elinewidth=1.5, capsize=4, marker="o", markersize=8, markeredgecolor="white",
+            markeredgewidth=1.5, label=f"{method}  (vs {base})",
+        )
+        for x, value in zip(positions + offset, gain["mean"]):
+            ax.annotate(f"{value:+.1f}", (x, value), xytext=(9, 0), textcoords="offset points",
+                        va="center", fontsize=8.5, color=TEXT)
+
+    ax.set_xticks(positions, [str(k) for k in k_values])
+    ax.set_xlim(-0.5, len(k_values) - 0.4)
+    ax.set_xlabel("Labelled images per class (K)", color=TEXT)
+    ax.set_ylabel("Gain in test accuracy (points)", color=TEXT)
+    ax.set_title(
+        "Unlabelled images help most when labels are scarcest\n"
+        "paired gain on the same support sets, mean ± std over 20 draws",
+        color=TEXT, loc="left", fontsize=11,
+    )
+    ax.legend(frameon=False, loc="upper right", fontsize=8.5)
+    style_axes(ax)
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "unlabelled_gain.png", dpi=150)
+    plt.close(fig)
+
+
+def plot_v11_summary(results: pd.DataFrame) -> None:
+    """v1.0 baselines (grey) against the best v1.1 combinations (colour)."""
+    series = {  # method: (label, colour, dashed)
+        "ProtoNet": ("ProtoNet (v1.0)", TEXT_MUTED, True),
+        "Fine-tuning": ("Fine-tuning (v1.0)", "#a3a29c", True),
+        "ProtoNet + rotation-avg + soft k-means": (
+            "ProtoNet + rotation-avg + soft k-means (no training)", "#008300", False),
+        "Linear probe + rotation-avg + TTA": ("Linear probe + rotation-avg + TTA", "#eb6834", False),
+    }
+    if not all(m in set(results.method) for m in series):
+        return
+    summary = results.groupby(["method", "k_shot"]).accuracy.agg(["mean", "std"]).reset_index()
+    k_values = [1, 5, 10]
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.8))
+    offsets = np.linspace(-0.03, 0.03, len(series))
+    end_values = {}
+    for offset, (method, (label, color, dashed)) in zip(offsets, series.items()):
+        rows = summary[(summary.method == method) & summary.k_shot.isin(k_values)].sort_values("k_shot")
+        x = rows.k_shot.to_numpy() * 10**offset
+        ax.errorbar(
+            x, rows["mean"], yerr=rows["std"], color=color, linewidth=2,
+            linestyle="--" if dashed else "-", marker="o", markersize=8,
+            markeredgecolor="white", markeredgewidth=1.5, elinewidth=1.5, capsize=4, label=label,
+        )
+        end_values[label] = rows["mean"].iloc[-1]
+
+    label_y = {}
+    for label, value in sorted(end_values.items(), key=lambda item: item[1]):
+        label_y[label] = max(value, max(label_y.values(), default=-np.inf) + 1.8)
+    for label, value in end_values.items():
+        ax.annotate(f"{value:.1f}%", (k_values[-1] * 1.15, label_y[label]), va="center",
+                    fontsize=9, color=TEXT, annotation_clip=False)
+
+    ax.set_xscale("log")
+    ax.set_xticks(k_values, [str(k) for k in k_values])
+    ax.minorticks_off()
+    ax.set_xlim(0.8, 14)
+    ax.set_xlabel("Labelled images per class (K)", color=TEXT)
+    ax.set_ylabel("Test accuracy (%)", color=TEXT)
+    ax.set_title(
+        "v1.1: unlabelled images and rotation averaging lift every K\n"
+        "mean ± std over 20 support sets (fine-tuning: 10), same seeds for all methods",
+        color=TEXT, loc="left", fontsize=11,
+    )
+    ax.legend(frameon=False, loc="lower right", fontsize=8.5)
+    style_axes(ax)
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "accuracy_vs_k_v11.png", dpi=150)
+    plt.close(fig)
+
+
+def plot_per_class_rotation() -> None:
+    """Dumbbell chart: per-class accuracy of ProtoNet before and after rotation averaging (K = 5)."""
+    path = RESULTS_DIR / "per_class_rotation.csv"
+    if not path.exists():
+        return
+    per_class = pd.read_csv(path).groupby(["class", "method"]).accuracy.mean().unstack("method")
+    before, after = per_class["ProtoNet"], per_class["ProtoNet + rotation-avg + TTA"]
+    order = (after - before).sort_values().index  # biggest gain at the top
+    y = np.arange(len(order))
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.8))
+    for i, name in enumerate(order):
+        ax.plot([before[name], after[name]], [i, i], color=GRID, linewidth=3, zorder=1)
+    ax.scatter(before[order], y, s=64, color=TEXT_MUTED, edgecolor="white", linewidth=1.5,
+               zorder=2, label="ProtoNet (v1.0)")
+    ax.scatter(after[order], y, s=64, color=METHOD_COLORS["ProtoNet"], edgecolor="white",
+               linewidth=1.5, zorder=3, label="+ rotation-averaged prototypes and TTA")
+    for i, name in enumerate(order):
+        gain = after[name] - before[name]
+        ax.annotate(f"{gain:+.1f}", (max(before[name], after[name]), i), xytext=(8, 0),
+                    textcoords="offset points", va="center", fontsize=8.5, color=TEXT)
+    ax.set_yticks(y, list(order), fontsize=9)
+    ax.set_xlabel("Test accuracy of the class (%)", color=TEXT)
+    ax.set_title(
+        "Rotation averaging helps every class except Forest, River most\n"
+        "per-class test accuracy, ProtoNet with K = 5, mean over 20 support sets",
+        color=TEXT, loc="left", fontsize=11,
+    )
+    ax.legend(frameon=False, loc="upper right", fontsize=9)
+    style_axes(ax)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "per_class_rotation.png", dpi=150)
+    plt.close(fig)
+
+
 def plot_confusion(confusion: pd.DataFrame, methods: list[str]) -> None:
     methods = [m for m in methods if m in set(confusion.method)]
     fig, axes = plt.subplots(1, len(methods), figsize=(6.2 * len(methods), 5.6))
@@ -150,6 +295,12 @@ def write_summary(results: pd.DataFrame) -> None:
         lines.append(f"| {method} | " + " | ".join(cells) + " |")
     text = "Test accuracy (%), mean ± std over n random support sets.\n\n" + "\n".join(lines) + "\n"
     text += paired_differences(results, "Fine-tuning", ["ProtoNet", "Linear probe"])
+    for method, (base, _) in GAIN_PAIRS.items():
+        if method in set(results.method):
+            text += paired_differences(results, method, [base])
+    for method, base in ROTATION_PAIRS.items():
+        if method in set(results.method):
+            text += paired_differences(results, method, [base])
     (RESULTS_DIR / "summary.md").write_text(text, encoding="utf-8")
     print(text)
 
@@ -179,6 +330,9 @@ def main() -> None:
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     results = pd.read_csv(RESULTS_DIR / "results.csv")
     plot_accuracy_vs_k(results)
+    plot_unlabelled_gain(results)
+    plot_per_class_rotation()
+    plot_v11_summary(results)
     plot_confusion(pd.read_csv(RESULTS_DIR / "confusion_k5.csv"), ["ProtoNet", "Fine-tuning"])
     write_summary(results)
     print(f"Saved figures to {FIGURES_DIR}")

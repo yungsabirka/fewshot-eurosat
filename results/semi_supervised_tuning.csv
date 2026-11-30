@@ -1,0 +1,91 @@
+method,setting,k_shot,val_acc
+ProtoNet,none,1,60.64
+Linear probe,none,1,60.57
+Soft k-means,T=0.01 iter=1 w=1.0,1,69.68
+Soft k-means,T=0.01 iter=1 w=0.05,1,69.55
+Soft k-means,T=0.01 iter=3 w=1.0,1,72.45
+Soft k-means,T=0.01 iter=3 w=0.05,1,72.41
+Soft k-means,T=0.01 iter=10 w=1.0,1,73.45
+Soft k-means,T=0.01 iter=10 w=0.05,1,73.44
+Soft k-means,T=0.02 iter=1 w=1.0,1,69.65
+Soft k-means,T=0.02 iter=1 w=0.05,1,69.53
+Soft k-means,T=0.02 iter=3 w=1.0,1,72.27
+Soft k-means,T=0.02 iter=3 w=0.05,1,72.23
+Soft k-means,T=0.02 iter=10 w=1.0,1,74.11
+Soft k-means,T=0.02 iter=10 w=0.05,1,74.3
+Soft k-means,T=0.05 iter=1 w=1.0,1,69.31
+Soft k-means,T=0.05 iter=1 w=0.05,1,69.16
+Soft k-means,T=0.05 iter=3 w=1.0,1,69.89
+Soft k-means,T=0.05 iter=3 w=0.05,1,69.89
+Soft k-means,T=0.05 iter=10 w=1.0,1,68.23
+Soft k-means,T=0.05 iter=10 w=0.05,1,68.8
+Soft k-means,T=0.1 iter=1 w=1.0,1,68.26
+Soft k-means,T=0.1 iter=1 w=0.05,1,68.22
+Soft k-means,T=0.1 iter=3 w=1.0,1,62.92
+Soft k-means,T=0.1 iter=3 w=0.05,1,63.8
+Soft k-means,T=0.1 iter=10 w=1.0,1,51.83
+Soft k-means,T=0.1 iter=10 w=0.05,1,57.26
+Pseudo-labelling,per class 10,1,63.82
+Pseudo-labelling,per class 10-25-50,1,64.66
+Pseudo-labelling,per class 25-50-100-200,1,67.91
+Pseudo-labelling,per class 50-100-200-400,1,68.0
+ProtoNet,none,5,79.1
+Linear probe,none,5,80.63
+Soft k-means,T=0.01 iter=1 w=1.0,5,80.68
+Soft k-means,T=0.01 iter=1 w=0.05,5,80.72
+Soft k-means,T=0.01 iter=3 w=1.0,5,80.81
+Soft k-means,T=0.01 iter=3 w=0.05,5,81.0
+Soft k-means,T=0.01 iter=10 w=1.0,5,80.4
+Soft k-means,T=0.01 iter=10 w=0.05,5,81.18
+Soft k-means,T=0.02 iter=1 w=1.0,5,80.37
+Soft k-means,T=0.02 iter=1 w=0.05,5,80.42
+Soft k-means,T=0.02 iter=3 w=1.0,5,80.49
+Soft k-means,T=0.02 iter=3 w=0.05,5,80.64
+Soft k-means,T=0.02 iter=10 w=1.0,5,79.92
+Soft k-means,T=0.02 iter=10 w=0.05,5,80.83
+Soft k-means,T=0.05 iter=1 w=1.0,5,79.08
+Soft k-means,T=0.05 iter=1 w=0.05,5,79.18
+Soft k-means,T=0.05 iter=3 w=1.0,5,77.06
+Soft k-means,T=0.05 iter=3 w=0.05,5,77.8
+Soft k-means,T=0.05 iter=10 w=1.0,5,74.01
+Soft k-means,T=0.05 iter=10 w=0.05,5,76.26
+Soft k-means,T=0.1 iter=1 w=1.0,5,76.3
+Soft k-means,T=0.1 iter=1 w=0.05,5,76.7
+Soft k-means,T=0.1 iter=3 w=1.0,5,65.4
+Soft k-means,T=0.1 iter=3 w=0.05,5,69.5
+Soft k-means,T=0.1 iter=10 w=1.0,5,56.69
+Soft k-means,T=0.1 iter=10 w=0.05,5,67.92
+Pseudo-labelling,per class 10,5,80.51
+Pseudo-labelling,per class 10-25-50,5,79.61
+Pseudo-labelling,per class 25-50-100-200,5,79.84
+Pseudo-labelling,per class 50-100-200-400,5,80.96
+ProtoNet,none,10,82.36
+Linear probe,none,10,84.82
+Soft k-means,T=0.01 iter=1 w=1.0,10,82.19
+Soft k-means,T=0.01 iter=1 w=0.05,10,82.36
+Soft k-means,T=0.01 iter=3 w=1.0,10,81.33
+Soft k-means,T=0.01 iter=3 w=0.05,10,81.83
+Soft k-means,T=0.01 iter=10 w=1.0,10,80.48
+Soft k-means,T=0.01 iter=10 w=0.05,10,81.78
+Soft k-means,T=0.02 iter=1 w=1.0,10,81.97
+Soft k-means,T=0.02 iter=1 w=0.05,10,82.15
+Soft k-means,T=0.02 iter=3 w=1.0,10,81.08
+Soft k-means,T=0.02 iter=3 w=0.05,10,81.51
+Soft k-means,T=0.02 iter=10 w=1.0,10,80.09
+Soft k-means,T=0.02 iter=10 w=0.05,10,81.46
+Soft k-means,T=0.05 iter=1 w=1.0,10,80.64
+Soft k-means,T=0.05 iter=1 w=0.05,10,80.95
+Soft k-means,T=0.05 iter=3 w=1.0,10,78.19
+Soft k-means,T=0.05 iter=3 w=0.05,10,79.34
+Soft k-means,T=0.05 iter=10 w=1.0,10,75.36
+Soft k-means,T=0.05 iter=10 w=0.05,10,78.5
+Soft k-means,T=0.1 iter=1 w=1.0,10,78.03
+Soft k-means,T=0.1 iter=1 w=0.05,10,79.16
+Soft k-means,T=0.1 iter=3 w=1.0,10,67.24
+Soft k-means,T=0.1 iter=3 w=0.05,10,73.93
+Soft k-means,T=0.1 iter=10 w=1.0,10,57.85
+Soft k-means,T=0.1 iter=10 w=0.05,10,72.88
+Pseudo-labelling,per class 10,10,84.69
+Pseudo-labelling,per class 10-25-50,10,84.07
+Pseudo-labelling,per class 25-50-100-200,10,83.54
+Pseudo-labelling,per class 50-100-200-400,10,83.76

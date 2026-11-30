@@ -82,9 +82,9 @@ embeddings. It is "fine-tuning only the head", but solved directly instead of wi
 takes milliseconds. Its only setting, the inverse regularisation strength C, was chosen the same way on
 the validation split: C = 10 (C = 0.1 to 100 tried; 10 and 100 tie).
 
-## Interview soundbite
+## Summary
 
-> "For fine-tuning I used two learning rates, 1e-3 for the new head and 1e-5 for the pretrained body,
+> For fine-tuning I used two learning rates, 1e-3 for the new head and 1e-5 for the pretrained body,
 > kept BatchNorm frozen because batch statistics from 10 images are meaningless, and tuned on a
 > validation split carved from the training pool, never on the test set. The tuning showed a clear
-> pattern: the fewer labels you have, the less you should move the pretrained weights."
+> pattern: the fewer labels you have, the less you should move the pretrained weights.

@@ -27,6 +27,12 @@ METHOD_COLORS = {
     "CLIP ProtoNet": "#6250d6",
     "CLIP zero-shot": "#e87ba4",
 }
+# Methods that also use unlabelled images, each paired with the method it improves.
+GAIN_PAIRS = {
+    "ProtoNet + soft k-means": ("ProtoNet", "#008300"),
+    "ProtoNet + soft k-means (transductive)": ("ProtoNet", "#eda100"),
+    "Linear probe + pseudo-labels": ("Linear probe", "#e34948"),
+}
 TEXT = "#0b0b0b"
 TEXT_MUTED = "#52514e"
 GRID = "#e4e3df"
@@ -96,6 +102,47 @@ def plot_accuracy_vs_k(results: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def plot_unlabelled_gain(results: pd.DataFrame) -> None:
+    """Paired gain (method minus its base, same support set) against K."""
+    wide = results.pivot_table(index=["k_shot", "seed"], columns="method", values="accuracy")
+    methods = [m for m in GAIN_PAIRS if m in wide]
+    if not methods:
+        return
+    k_values = [k for k in sorted(results.k_shot.unique()) if k > 0]
+    positions = np.arange(len(k_values))
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.6))
+    ax.axhline(0, color=TEXT_MUTED, linewidth=1)
+    offsets = np.linspace(-0.27, 0.27, len(methods))
+    for offset, method in zip(offsets, methods):
+        base, color = GAIN_PAIRS[method]
+        gain = (wide[method] - wide[base]).dropna().groupby(level="k_shot").agg(["mean", "std"])
+        gain = gain.loc[k_values]
+        ax.errorbar(
+            positions + offset, gain["mean"], yerr=gain["std"], color=color, linewidth=0,
+            elinewidth=1.5, capsize=4, marker="o", markersize=8, markeredgecolor="white",
+            markeredgewidth=1.5, label=f"{method}  (vs {base})",
+        )
+        for x, value in zip(positions + offset, gain["mean"]):
+            ax.annotate(f"{value:+.1f}", (x, value), xytext=(9, 0), textcoords="offset points",
+                        va="center", fontsize=8.5, color=TEXT)
+
+    ax.set_xticks(positions, [str(k) for k in k_values])
+    ax.set_xlim(-0.5, len(k_values) - 0.4)
+    ax.set_xlabel("Labelled images per class (K)", color=TEXT)
+    ax.set_ylabel("Gain in test accuracy (points)", color=TEXT)
+    ax.set_title(
+        "Unlabelled images help most when labels are scarcest\n"
+        "paired gain on the same support sets, mean ± std over 20 draws",
+        color=TEXT, loc="left", fontsize=11,
+    )
+    ax.legend(frameon=False, loc="upper right", fontsize=8.5)
+    style_axes(ax)
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "unlabelled_gain.png", dpi=150)
+    plt.close(fig)
+
+
 def plot_confusion(confusion: pd.DataFrame, methods: list[str]) -> None:
     methods = [m for m in methods if m in set(confusion.method)]
     fig, axes = plt.subplots(1, len(methods), figsize=(6.2 * len(methods), 5.6))
@@ -150,6 +197,9 @@ def write_summary(results: pd.DataFrame) -> None:
         lines.append(f"| {method} | " + " | ".join(cells) + " |")
     text = "Test accuracy (%), mean ± std over n random support sets.\n\n" + "\n".join(lines) + "\n"
     text += paired_differences(results, "Fine-tuning", ["ProtoNet", "Linear probe"])
+    for method, (base, _) in GAIN_PAIRS.items():
+        if method in set(results.method):
+            text += paired_differences(results, method, [base])
     (RESULTS_DIR / "summary.md").write_text(text, encoding="utf-8")
     print(text)
 
@@ -179,6 +229,7 @@ def main() -> None:
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     results = pd.read_csv(RESULTS_DIR / "results.csv")
     plot_accuracy_vs_k(results)
+    plot_unlabelled_gain(results)
     plot_confusion(pd.read_csv(RESULTS_DIR / "confusion_k5.csv"), ["ProtoNet", "Fine-tuning"])
     write_summary(results)
     print(f"Saved figures to {FIGURES_DIR}")

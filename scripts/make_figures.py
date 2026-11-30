@@ -33,6 +33,13 @@ GAIN_PAIRS = {
     "ProtoNet + soft k-means (transductive)": ("ProtoNet", "#eda100"),
     "Linear probe + pseudo-labels": ("Linear probe", "#e34948"),
 }
+# Rotation-averaged variants and their v1.0 counterparts (paired tables only).
+ROTATION_PAIRS = {
+    "ProtoNet + rotation-avg prototypes": "ProtoNet",
+    "ProtoNet + rotation-avg + TTA": "ProtoNet",
+    "Linear probe + rotation-avg + TTA": "Linear probe",
+    "Fine-tuning + TTA": "Fine-tuning",
+}
 TEXT = "#0b0b0b"
 TEXT_MUTED = "#52514e"
 GRID = "#e4e3df"
@@ -143,6 +150,43 @@ def plot_unlabelled_gain(results: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def plot_per_class_rotation() -> None:
+    """Dumbbell chart: per-class accuracy of ProtoNet before and after rotation averaging (K = 5)."""
+    path = RESULTS_DIR / "per_class_rotation.csv"
+    if not path.exists():
+        return
+    per_class = pd.read_csv(path).groupby(["class", "method"]).accuracy.mean().unstack("method")
+    before, after = per_class["ProtoNet"], per_class["ProtoNet + rotation-avg + TTA"]
+    order = (after - before).sort_values().index  # biggest gain at the top
+    y = np.arange(len(order))
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.8))
+    for i, name in enumerate(order):
+        ax.plot([before[name], after[name]], [i, i], color=GRID, linewidth=3, zorder=1)
+    ax.scatter(before[order], y, s=64, color=TEXT_MUTED, edgecolor="white", linewidth=1.5,
+               zorder=2, label="ProtoNet (v1.0)")
+    ax.scatter(after[order], y, s=64, color=METHOD_COLORS["ProtoNet"], edgecolor="white",
+               linewidth=1.5, zorder=3, label="+ rotation-averaged prototypes and TTA")
+    for i, name in enumerate(order):
+        gain = after[name] - before[name]
+        ax.annotate(f"{gain:+.1f}", (max(before[name], after[name]), i), xytext=(8, 0),
+                    textcoords="offset points", va="center", fontsize=8.5, color=TEXT)
+    ax.set_yticks(y, list(order), fontsize=9)
+    ax.set_xlabel("Test accuracy of the class (%)", color=TEXT)
+    ax.set_title(
+        "Rotation averaging helps every class except Forest, River most\n"
+        "per-class test accuracy, ProtoNet with K = 5, mean over 20 support sets",
+        color=TEXT, loc="left", fontsize=11,
+    )
+    ax.legend(frameon=False, loc="upper right", fontsize=9)
+    style_axes(ax)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "per_class_rotation.png", dpi=150)
+    plt.close(fig)
+
+
 def plot_confusion(confusion: pd.DataFrame, methods: list[str]) -> None:
     methods = [m for m in methods if m in set(confusion.method)]
     fig, axes = plt.subplots(1, len(methods), figsize=(6.2 * len(methods), 5.6))
@@ -200,6 +244,9 @@ def write_summary(results: pd.DataFrame) -> None:
     for method, (base, _) in GAIN_PAIRS.items():
         if method in set(results.method):
             text += paired_differences(results, method, [base])
+    for method, base in ROTATION_PAIRS.items():
+        if method in set(results.method):
+            text += paired_differences(results, method, [base])
     (RESULTS_DIR / "summary.md").write_text(text, encoding="utf-8")
     print(text)
 
@@ -230,6 +277,7 @@ def main() -> None:
     results = pd.read_csv(RESULTS_DIR / "results.csv")
     plot_accuracy_vs_k(results)
     plot_unlabelled_gain(results)
+    plot_per_class_rotation()
     plot_confusion(pd.read_csv(RESULTS_DIR / "confusion_k5.csv"), ["ProtoNet", "Fine-tuning"])
     write_summary(results)
     print(f"Saved figures to {FIGURES_DIR}")

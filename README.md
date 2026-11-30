@@ -36,7 +36,7 @@ Key findings:
    sets** (+2.9 points over ProtoNet at K = 5, +3.4 at K = 10).
 2. **The fewer labels, the gentler the fine-tuning.** On a validation split, a backbone learning rate
    of 1e-5 beat 1e-4 by 10 points at K = 1, while 1e-3 destroyed the pretrained features (15 to 27 %).
-   Freezing BatchNorm statistics was worth 5 to 9 points.
+   Freezing BatchNorm statistics was worth 4 to 9 points.
 3. **A bigger foundation model is not automatically better.** CLIP embeddings were 7 points worse
    than ImageNet ResNet18 for few-shot classification here, and zero-shot CLIP fails on agricultural
    classes whose names are jargon (HerbaceousVegetation 0 %). CLIP is, however, excellent for
@@ -85,6 +85,26 @@ Key findings:
 | --- | --- |
 | ![Highway and River errors](results/figures/highway_river_errors.png) | ![Per-class before and after](results/figures/per_class_rotation.png) |
 
+## v1.2: training the body on some classes, testing on new ones
+
+![v1.2 novel classes](results/figures/novel_classes.png)
+
+The original Prototypical Networks train the embedding network on "base" classes and test on "novel"
+classes it never saw. v1.2 splits EuroSAT into two groups of 5 classes, trains the body on one group
+(supervised classification, or ProtoNet episodes) and tests 5-way ProtoNet on the other group, in both
+directions ([docs/09](docs/09_novel_classes.md)).
+
+| 5-way accuracy on never-trained classes (%) | K = 1 | K = 5 | K = 10 |
+| --- | --- | --- | --- |
+| **ImageNet body, frozen** | **71.7** | **87.9** | **90.3** |
+| Body trained on the other 5 classes, supervised | 66.4 | 81.3 | 84.2 |
+| Body trained on the other 5 classes, episodic | 62.8 | 78.1 | 80.2 |
+
+**Training on 5 classes made the embeddings worse for new classes** (by up to 16 points), and a 10 times
+gentler learning rate only reduced the damage. With so few base classes the features specialise; the
+general ImageNet features transfer better. This agrees with Tian et al. (2020), "a good embedding is all
+you need".
+
 ## How it works
 
 Each part has a short explanation page in [`docs/`](docs):
@@ -102,6 +122,8 @@ Each part has a short explanation page in [`docs/`](docs):
 7. [Unlabelled images](docs/07_unlabelled_images.md): soft k-means prototypes and pseudo-labelling.
 8. [Highway vs River and rotation invariance](docs/08_rotation_invariance.md): error analysis,
    rotation-averaged embeddings, test-time augmentation.
+9. [Classes the network never trained on](docs/09_novel_classes.md): base/novel class split,
+   supervised vs episodic training of the body.
 
 ## Reproduce
 
@@ -130,6 +152,7 @@ The ResNet18 and CLIP weights are downloaded automatically on first use (CLIP co
 | Unlabelled images (v1.1) | `python scripts/tune_semi_supervised.py`, `python scripts/run_semi_supervised.py` | about 4 min |
 | Rotation averaging (v1.1) | `python scripts/extract_features.py --dihedral`, `python scripts/error_analysis.py`, `python scripts/run_rotation_invariance.py` | about 15 min |
 | Both combined (v1.1) | `python scripts/run_combined.py` | about 2 min |
+| New classes (v1.2) | `python scripts/run_novel_classes.py` | about 15 min |
 | Figures and tables | `python scripts/make_figures.py`, `python scripts/clip_search.py` | seconds |
 | Unit tests | `pytest` | about 10 s |
 
@@ -145,6 +168,7 @@ src/fewshot_eurosat/
     finetune.py      full fine-tuning loop and evaluation
     clip.py          CLIP zero-shot, embeddings, text search
     semi_supervised.py  soft k-means prototypes and pseudo-labelling
+    novel_classes.py    base/novel class split, supervised and episodic body training
 scripts/             experiment entry points (see table above)
 tests/               pytest unit tests (no dataset or GPU needed, except one optional test)
 results/             CSV results, summary table and figures
@@ -155,8 +179,9 @@ docs/                explanation of each part
 
 - RGB only; the 13-band multispectral EuroSAT (with near-infrared) would separate water, roads and
   vegetation much better.
-- The ProtoNet encoder is not meta-trained (all 10 classes are test classes), so this is the
-  "SimpleShot" variant of Prototypical Networks.
+- The main ProtoNet encoder is not meta-trained (all 10 classes are test classes), so it is the
+  "SimpleShot" variant of Prototypical Networks. v1.2 tests meta-training on a 5/5 class split, where it
+  did not help.
 - Fine-tuning hyperparameters were compared with only 3 validation draws per setting.
 - The soft k-means and pseudo-labelling settings were tuned on plain embeddings and reused unchanged
   on rotation-averaged ones.

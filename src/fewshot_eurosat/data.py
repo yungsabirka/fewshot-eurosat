@@ -72,11 +72,16 @@ def make_test_split(
 
 
 def sample_support(
-    targets: Sequence[int], pool_idx: Sequence[int], k_shot: int, seed: int
+    targets: Sequence[int],
+    pool_idx: Sequence[int],
+    k_shot: int,
+    seed: int,
+    classes: Sequence[int] | None = None,
 ) -> np.ndarray:
-    """Draw K images per class from the pool: a "10-way K-shot" support set.
+    """Draw K images per class from the pool: a "N-way K-shot" support set.
 
-    Returns K * NUM_CLASSES dataset indices, grouped by class (class 0 first).
+    classes: which classes to draw from (default: all 10, a 10-way task).
+    Returns K * len(classes) dataset indices, grouped by class in the given order.
     The same seed always returns the same draw.
     """
     if k_shot < 1:
@@ -86,7 +91,7 @@ def sample_support(
     rng = np.random.default_rng(seed)
 
     support = []
-    for label in range(NUM_CLASSES):
+    for label in range(NUM_CLASSES) if classes is None else classes:
         candidates = pool_idx[targets[pool_idx] == label]
         if len(candidates) < k_shot:
             raise ValueError(f"Class {label} has only {len(candidates)} pool images")
